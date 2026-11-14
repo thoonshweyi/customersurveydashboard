@@ -2,12 +2,13 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Models\Form;
+use App\Http\Controllers\Controller;
 use App\Models\Answer;
 use App\Models\Branch;
+use App\Models\Form;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use App\Http\Controllers\Controller;
 
 class FormsController extends Controller
 {
@@ -134,5 +135,37 @@ class FormsController extends Controller
 
         return response()->json($results);
 
+    }
+
+    public function dashboard(){
+        $forms = Form::all();
+
+        $datas = [
+            "totalforms" => $forms->count(),
+            "activeforms" => $forms->where("status_id",1)->count(),
+        ];
+
+        return response()->json($datas);
+    }
+
+    public function maindashboard(){
+        $forms = Form::latest()->take(5)->get();
+
+        $datas = $forms->map(function($form){
+             return [
+                'id'=> $form->id,
+                'title'=> $form->title,
+                'total_responses' => $form->surveyresponses()->count(),
+                'today_responses' => $form->surveyresponses()->whereDate('created_at', Carbon::today())->count(),
+                'user' => [
+                    'id'=>$form->user->id ?? null,
+                    'name' => $form->user->name ?? 'Unknown',
+                ],
+                'created_at'=> $form->created_at->format('d M Y H:i'),
+                'total_links' => $form->responderlinks()->count(),
+            ];
+        });
+   
+        return response()->json($datas);
     }
 }

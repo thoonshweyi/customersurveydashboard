@@ -1,10 +1,12 @@
 <?php
 
+use App\Http\Controllers\Api\BranchesController;
+use App\Http\Controllers\Api\FormsController;
+use App\Http\Controllers\Api\RespondersController;
+use App\Http\Controllers\Api\SurveyResponsesController;
+use App\Http\Controllers\Api\UsersController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\FormsController;
-use App\Http\Controllers\Api\BranchesController;
-use App\Http\Controllers\Api\SurveyResponsesController;
 
 /*
 |--------------------------------------------------------------------------
@@ -28,5 +30,12 @@ Route::get("/surveyresponsesdashboard/{form_id}",[SurveyResponsesController::cla
 Route::get("/branchesdashboard",[BranchesController::class,"dashboard"]);
 
 Route::get("/branches",[BranchesController::class,"index"]);
+
+Route::get("/usersdashboard",[UsersController::class,"dashboard"]);
+Route::get("/formsdashboard",[FormsController::class,"dashboard"]);
+Route::get("/formsmaindashboard",[FormsController::class,"maindashboard"]);
+Route::get("/respondersdashboard",[RespondersController::class,"dashboard"]);
+Route::get("/surveyresponsesgetdashboarddata",[SurveyResponsesController::class,"getdashboarddata"]);
+
 
 

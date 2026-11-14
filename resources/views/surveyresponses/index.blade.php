@@ -105,7 +105,7 @@
                     <tr>
 
                          <!-- index -->
-                         <td class="text-muted">{{ ++$idx }}</td>
+                         <td class="text-muted">{{ $idx+ $surveyresponses->firstItem()}}</td>
 
                          <!-- date -->
                          <td>

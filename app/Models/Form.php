@@ -51,4 +51,9 @@ class Form extends Model
     {
         return $this->hasMany(ResponderLink::class);
     }
+
+    public function surveyresponses()
+    {
+        return $this->hasMany(SurveyResponse::class);
+    }
 }

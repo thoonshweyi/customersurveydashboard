@@ -214,4 +214,20 @@ class SurveyResponsesController extends Controller
     }
 
 
+    public function getdashboarddata(){
+        $surveyresponses = SurveyResponse::latest()->take(5)->get();
+
+        $datas = $surveyresponses->map(function($surveyresponse){
+            return [
+                'id' => $surveyresponse->id,
+                'form' => $surveyresponse->form->title ?? 'Unknown',
+                'branch' => $surveyresponse->branch->branch_name ?? 'Unknown',
+                'created_at' => $surveyresponse->created_at->format('d M Y'),
+                'responder' => $surveyresponse->responder->name ?? 'Unknown',
+            ];
+        });
+   
+        return response()->json($datas);
+    }
+
 }

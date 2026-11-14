@@ -152,7 +152,7 @@
                         <h5 class="card-title mb-1"><i class="fas fa-chart-line text-primary me-2"></i>Daily Submission Trend</h5>
                         <p class="card-subtitle mb-0">Form အားလုံး၏ နေ့စဉ် submission စုစုပေါင်း</p>
                     </div>
-                    <span class="small text-muted text-nowrap">Last 7 days</span>
+                    <span class="small text-muted text-nowrap">နောက်ဆုံး ၇ ရက်</span>
                 </div>
                 <div class="card-body px-4">
                     <div class="chart-large"><canvas id="dailySubmissionChart"></canvas></div>
@@ -170,46 +170,61 @@
             <div class="card report-card border-0 shadow-sm h-100">
                 <div class="card-header bg-white border-0 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 pt-4 px-4">
                     <div>
-                        <h5 class="card-title mb-1">Form Configuration Overview</h5>
-                        <p class="card-subtitle mb-0">System ထဲရှိ Form များ၏ structure နှင့် collection setting များ</p>
+                        <h5 class="card-title mb-1"><i class="fas fa-list-ul text-primary me-2"></i>Forms Overview</h5>
+                        <p class="card-subtitle mb-0">Response အများဆုံးနှင့် လက်ရှိ Active ဖြစ်နေသော Form များကို အပေါ်ဆုံးစီထားပါသည်</p>
                     </div>
-                    <div class="input-group search-box">
-                        <span class="input-group-text bg-white border-end-0"><i class="fas fa-search text-muted"></i></span>
-                        <input type="text" class="form-control border-start-0" placeholder="Search form...">
-                    </div>
+                    <span class="forms-count">4 Forms Published</span>
                 </div>
                 <div class="card-body px-4 pt-2">
                     <div class="table-responsive">
-                        <table class="table align-middle report-table mb-0">
-                            <thead><tr><th>Form name</th><th>Structure</th><th>Branch collection</th><th>Email notification</th><th>Owner</th><th>Status</th></tr></thead>
+                        <table class="table align-middle report-table trending-table mb-0">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Form Title</th>
+                                    <th>Created By</th>
+                                    <th>Total Responses</th>
+                                    <th>Today</th>
+                                    <th>Branches</th>
+                                    <th class="text-center">Action</th>
+                                </tr>
+                            </thead>
                             <tbody>
                                 <tr>
-                                    <td><div class="config-form"><span class="config-icon"><i class="fas fa-file-alt"></i></span><div><strong>Customer Survey Form</strong><small>Updated 2 hours ago</small></div></div></td>
-                                    <td><strong>3</strong> sections <span class="meta-separator">·</span> <strong>12</strong> questions</td>
-                                    <td><span class="setting-chip enabled"><i class="fas fa-check"></i> Enabled</span></td>
-                                    <td><span class="setting-chip enabled"><i class="fas fa-bell"></i> On</span></td>
-                                    <td>Admin</td><td><span class="status-pill active">Active</span></td>
+                                    <td>1</td>
+                                    <td><div class="form-title-cell"><strong>Customer Survey Form (2026)</strong><small>Published: 04 Nov 2026</small></div></td>
+                                    <td>Pro1 Admin</td>
+                                    <td><span class="response-badge blue">4,286</span></td>
+                                    <td><strong class="today-count">186</strong></td>
+                                    <td><strong>15</strong> <small>/ 16</small></td>
+                                    <td class="text-center"><button type="button" class="btn btn-sm form-action blue" title="View report"><i class="fas fa-chart-pie"></i></button></td>
                                 </tr>
                                 <tr>
-                                    <td><div class="config-form"><span class="config-icon green"><i class="fas fa-file-alt"></i></span><div><strong>PRO1 Global CV Form</strong><small>Updated yesterday</small></div></div></td>
-                                    <td><strong>4</strong> sections <span class="meta-separator">·</span> <strong>18</strong> questions</td>
-                                    <td><span class="setting-chip enabled"><i class="fas fa-check"></i> Enabled</span></td>
-                                    <td><span class="setting-chip disabled"><i class="fas fa-bell-slash"></i> Off</span></td>
-                                    <td>HR Team</td><td><span class="status-pill active">Active</span></td>
+                                    <td>2</td>
+                                    <td><div class="form-title-cell"><strong>PRO1 Global CV Form</strong><small>Published: 29 Oct 2026</small></div></td>
+                                    <td>Khin Thandar Oo</td>
+                                    <td><span class="response-badge green">2,940</span></td>
+                                    <td><strong class="today-count active">98</strong></td>
+                                    <td><strong>8</strong> <small>/ 16</small></td>
+                                    <td class="text-center"><button type="button" class="btn btn-sm form-action green" title="View report"><i class="fas fa-chart-pie"></i></button></td>
                                 </tr>
                                 <tr>
-                                    <td><div class="config-form"><span class="config-icon orange"><i class="fas fa-file-alt"></i></span><div><strong>Delivery Service Form</strong><small>Updated 3 days ago</small></div></div></td>
-                                    <td><strong>2</strong> sections <span class="meta-separator">·</span> <strong>8</strong> questions</td>
-                                    <td><span class="setting-chip enabled"><i class="fas fa-check"></i> Enabled</span></td>
-                                    <td><span class="setting-chip enabled"><i class="fas fa-bell"></i> On</span></td>
-                                    <td>Operation</td><td><span class="status-pill active">Active</span></td>
+                                    <td>3</td>
+                                    <td><div class="form-title-cell"><strong>Delivery Service Form</strong><small>Published: 18 Oct 2026</small></div></td>
+                                    <td>Operation Team</td>
+                                    <td><span class="response-badge gray">2,118</span></td>
+                                    <td><strong class="today-count">74</strong></td>
+                                    <td><strong>12</strong> <small>/ 16</small></td>
+                                    <td class="text-center"><button type="button" class="btn btn-sm form-action gray" title="View report"><i class="fas fa-chart-pie"></i></button></td>
                                 </tr>
                                 <tr>
-                                    <td><div class="config-form"><span class="config-icon gray"><i class="fas fa-file-alt"></i></span><div><strong>Internal Staff Survey</strong><small>Updated 1 week ago</small></div></div></td>
-                                    <td><strong>2</strong> sections <span class="meta-separator">·</span> <strong>10</strong> questions</td>
-                                    <td><span class="setting-chip disabled"><i class="fas fa-minus"></i> Not used</span></td>
-                                    <td><span class="setting-chip disabled"><i class="fas fa-bell-slash"></i> Off</span></td>
-                                    <td>Admin</td><td><span class="status-pill quiet">Inactive</span></td>
+                                    <td>4</td>
+                                    <td><div class="form-title-cell"><strong>Store Visit Form</strong><small>Published: 02 Oct 2026</small></div></td>
+                                    <td>Marketing Team</td>
+                                    <td><span class="response-badge gray">1,376</span></td>
+                                    <td><strong class="today-count">29</strong></td>
+                                    <td><strong>6</strong> <small>/ 16</small></td>
+                                    <td class="text-center"><button type="button" class="btn btn-sm form-action gray" title="View report"><i class="fas fa-chart-pie"></i></button></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -244,7 +259,7 @@
             <span class="note-icon"><i class="fas fa-info-circle"></i></span>
             <div>
                 <h6 class="mb-1">Demo report တွင် ထည့်သွင်းပြသထားသည့် data များ</h6>
-                <p class="mb-0">Form / Branch / Date filters, total submissions, today's submissions, active forms, active branches, branch-wise totals, daily submission trend, form configuration နှင့် recent submissions များ ပါဝင်ပါသည်။ Form configuration တွင် sections/questions count, branch collection, email notification, owner, updated time နှင့် status တို့ကို ပြထားပါသည်။ ယခုမြင်နေရသော ကိန်းဂဏန်းများသည် design review အတွက် sample data များဖြစ်ပါသည်။</p>
+                <p class="mb-0">Form / Branch / Date filters, total submissions, today's submissions, active forms, active branches, branch-wise totals, daily submission trend, Forms Overview နှင့် recent submissions များ ပါဝင်ပါသည်။ Forms Overview တွင် Form အားလုံးကို Title, Created By, Published Date, Total Responses, Today Responses, Branches နှင့် Action တူညီသော columns များဖြင့် ပြထားပါသည်။ ယခုကိန်းဂဏန်းများသည် design review အတွက် sample data များဖြစ်ပါသည်။</p>
             </div>
         </div>
     </div>
@@ -284,10 +299,12 @@
     .report-table thead th { color: #929bad; border-bottom-color: #edf0f4; font-size: .68rem; font-weight: 800; padding: .8rem .65rem; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
     .report-table tbody td { border-bottom-color: #f0f2f5; padding: .85rem .65rem; white-space: nowrap; }
     .report-table td small { color: #9aa2b1; }
-    .search-box { max-width: 240px; }.search-box .form-control, .search-box .input-group-text { font-size: .8rem; }
-    .config-form { align-items: center; display: flex; gap: .6rem; min-width: 190px; }.config-form strong, .config-form small { display: block; }.config-form strong { color: #384155; font-size: .75rem; }.config-form small { color: #9aa2b1; font-size: .63rem; margin-top: .15rem; }
-    .config-icon { align-items: center; background: #e8f1ff; border-radius: 8px; color: #377cf6; display: inline-flex; height: 32px; justify-content: center; width: 32px; }.config-icon.green { background: #e4f7ee; color: #15905e; }.config-icon.orange { background: #fff1df; color: #dd862c; }.config-icon.gray { background: #eff1f4; color: #7e8798; }
-    .meta-separator { color: #c2c7d1; margin: 0 .2rem; }.setting-chip { border-radius: 20px; display: inline-flex; align-items: center; gap: .3rem; font-size: .64rem; font-weight: 700; padding: .27rem .5rem; }.setting-chip.enabled { background: #e8f6ef; color: #16875a; }.setting-chip.disabled { background: #f0f1f4; color: #7e8798; }
+    .forms-count { background: #f7f8fa; border: 1px solid #dfe3e9; border-radius: 6px; color: #333c4e; font-size: .67rem; font-weight: 750; padding: .3rem .55rem; }
+    .trending-table tbody tr:nth-child(odd) { background: #fafbfc; }.trending-table tbody tr:hover { background: #f3f6fa; }
+    .form-title-cell { min-width: 175px; }.form-title-cell strong, .form-title-cell small { display: block; }.form-title-cell strong { color: #1769dc; font-size: .76rem; }.form-title-cell small { color: #7f899a; font-size: .62rem; margin-top: .2rem; }
+    .response-badge { border-radius: 6px; display: inline-block; font-size: .7rem; font-weight: 750; padding: .25rem .5rem; }.response-badge.blue { background: #e3efff; color: #1769dc; }.response-badge.green { background: #e2f5eb; color: #14865a; }.response-badge.gray { background: #edf0f4; color: #5f6878; }
+    .today-count { color: #3478f6; font-size: .78rem; }.today-count.active { color: #15905e; }
+    .form-action { align-items: center; background: #fff; border: 1px solid #dfe3e9; display: inline-flex; height: 30px; justify-content: center; padding: 0; width: 32px; }.form-action.blue { color: #1769dc; }.form-action.green { color: #14865a; }.form-action.gray { color: #667085; }.form-action:hover { background: #f5f7fa; border-color: #cfd5dd; }
     .status-pill { border-radius: 20px; display: inline-block; font-size: .65rem; font-weight: 700; padding: .27rem .55rem; }.status-pill.active { color: #148859; background: #e4f7ee; }.status-pill.quiet { color: #a26717; background: #fff3d8; }.status-pill.inactive { color: #8b5360; background: #f7e9ec; }
     .recent-list { display: flex; flex-direction: column; }.recent-item { align-items: center; border-bottom: 1px solid #edf0f4; display: grid; gap: .65rem; grid-template-columns: 34px minmax(0, 1fr) auto; padding: .78rem 0; }.recent-item:last-child { border-bottom: 0; }
     .recent-icon { align-items: center; background: #e8f1ff; border-radius: 50%; color: #377cf6; display: inline-flex; height: 34px; justify-content: center; width: 34px; }.recent-icon.anonymous { background: #f0f1f4; color: #7e8798; }

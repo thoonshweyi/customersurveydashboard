@@ -39,6 +39,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     Route::get("/dashboards",[DashboardsController::class,'index'])->name("dashboards.index");
+    Route::view('/report-design-demo', 'dashboards.report-design-demo')->name('reports.design-demo');
 
     Route::resource('users', UsersController::class);
 

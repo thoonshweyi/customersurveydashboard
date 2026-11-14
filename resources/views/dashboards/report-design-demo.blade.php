@@ -10,8 +10,8 @@
                 <span class="report-kicker">REPORT CENTER</span>
                 <span class="badge rounded-pill bg-warning-subtle text-warning-emphasis demo-badge">Design Demo</span>
             </div>
-            <h3 class="report-title mb-1">Survey Performance Overview</h3>
-            <p class="text-muted mb-0">Form အားလုံး၏ response, branch နှင့် completion အခြေအနေကို တစ်နေရာတည်းမှ ကြည့်ရှုနိုင်မည့် report ပုံစံ</p>
+            <h3 class="report-title mb-1">All Forms Submission Overview</h3>
+            <p class="text-muted mb-0">Form အမျိုးအစားနှင့် question မတူညီမှုများအပေါ် မမူတည်ဘဲ submission activity အားလုံးကို ခြုံငုံကြည့်ရှုနိုင်မည့် report ပုံစံ</p>
         </div>
         <div class="d-flex gap-2 flex-wrap">
             <button type="button" class="btn btn-light border report-button">
@@ -73,7 +73,7 @@
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-start">
                         <div>
-                            <p class="metric-label mb-2">TOTAL RESPONSES</p>
+                            <p class="metric-label mb-2">TOTAL SUBMISSIONS</p>
                             <h3 class="metric-value mb-1">12,480</h3>
                             <span class="metric-change positive"><i class="fas fa-arrow-up"></i> 12.5%</span>
                             <span class="metric-period">vs previous period</span>
@@ -88,10 +88,10 @@
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-start">
                         <div>
-                            <p class="metric-label mb-2">ACTIVE FORMS</p>
-                            <h3 class="metric-value mb-1">18 <small>/ 24</small></h3>
-                            <span class="metric-change positive"><i class="fas fa-plus"></i> 3 forms</span>
-                            <span class="metric-period">this month</span>
+                            <p class="metric-label mb-2">TODAY'S SUBMISSIONS</p>
+                            <h3 class="metric-value mb-1">186</h3>
+                            <span class="metric-change positive"><i class="fas fa-arrow-up"></i> 14.8%</span>
+                            <span class="metric-period">vs yesterday</span>
                         </div>
                         <span class="metric-icon icon-violet"><i class="fas fa-file-alt"></i></span>
                     </div>
@@ -103,10 +103,10 @@
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-start">
                         <div>
-                            <p class="metric-label mb-2">AVG. COMPLETION RATE</p>
-                            <h3 class="metric-value mb-1">84.6%</h3>
-                            <span class="metric-change positive"><i class="fas fa-arrow-up"></i> 4.2%</span>
-                            <span class="metric-period">vs previous period</span>
+                            <p class="metric-label mb-2">ACTIVE FORMS</p>
+                            <h3 class="metric-value mb-1">18 <small>/ 24</small></h3>
+                            <span class="metric-change neutral">6 forms</span>
+                            <span class="metric-period">received today</span>
                         </div>
                         <span class="metric-icon icon-green"><i class="fas fa-check-circle"></i></span>
                     </div>
@@ -118,10 +118,10 @@
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-start">
                         <div>
-                            <p class="metric-label mb-2">BRANCH COVERAGE</p>
+                            <p class="metric-label mb-2">ACTIVE BRANCHES</p>
                             <h3 class="metric-value mb-1">15 <small>/ 16</small></h3>
                             <span class="metric-change neutral">93.8%</span>
-                            <span class="metric-period">branches responded</span>
+                            <span class="metric-period">submitted in period</span>
                         </div>
                         <span class="metric-icon icon-orange"><i class="fas fa-store"></i></span>
                     </div>
@@ -135,28 +135,30 @@
             <div class="card report-card border-0 shadow-sm h-100">
                 <div class="card-header bg-white border-0 d-flex justify-content-between align-items-start pt-4 px-4">
                     <div>
-                        <h5 class="card-title mb-1">Response Trend</h5>
-                        <p class="card-subtitle mb-0">နေ့အလိုက် response ဝင်ရောက်မှုနှင့် ယခင်ကာလ နှိုင်းယှဉ်ချက်</p>
+                        <h5 class="card-title mb-1"><i class="fas fa-chart-bar text-primary me-2"></i>Submissions by Branch</h5>
+                        <p class="card-subtitle mb-0">ရွေးချယ်ထားသည့်ကာလအတွင်း Form အားလုံးမှရရှိသော branch အလိုက် submission စုစုပေါင်း</p>
                     </div>
-                    <span class="info-chip"><i class="fas fa-circle me-1"></i> Current period</span>
+                    <span class="info-chip">All Forms</span>
                 </div>
                 <div class="card-body px-4">
-                    <div class="chart-large"><canvas id="responseTrendChart"></canvas></div>
+                    <div class="chart-large"><canvas id="branchSubmissionsChart"></canvas></div>
                 </div>
             </div>
         </div>
         <div class="col-xl-4">
             <div class="card report-card border-0 shadow-sm h-100">
-                <div class="card-header bg-white border-0 pt-4 px-4">
-                    <h5 class="card-title mb-1">Response Status</h5>
-                    <p class="card-subtitle mb-0">Response data ပြည့်စုံမှု အချိုး</p>
+                <div class="card-header bg-white border-0 d-flex justify-content-between align-items-start pt-4 px-4">
+                    <div>
+                        <h5 class="card-title mb-1"><i class="fas fa-chart-line text-primary me-2"></i>Daily Submission Trend</h5>
+                        <p class="card-subtitle mb-0">Form အားလုံး၏ နေ့စဉ် submission စုစုပေါင်း</p>
+                    </div>
+                    <span class="small text-muted text-nowrap">Last 7 days</span>
                 </div>
                 <div class="card-body px-4">
-                    <div class="chart-donut mx-auto"><canvas id="responseStatusChart"></canvas></div>
-                    <div class="status-list mt-3">
-                        <div><span><i class="status-dot dot-green"></i>Complete</span><strong>10,558 <small>84.6%</small></strong></div>
-                        <div><span><i class="status-dot dot-orange"></i>Partial</span><strong>1,260 <small>10.1%</small></strong></div>
-                        <div><span><i class="status-dot dot-gray"></i>No contact info</span><strong>662 <small>5.3%</small></strong></div>
+                    <div class="chart-large"><canvas id="dailySubmissionChart"></canvas></div>
+                    <div class="daily-summary">
+                        <div><span>Daily average</span><strong>113</strong></div>
+                        <div><span>Highest day</span><strong>Saturday · 142</strong></div>
                     </div>
                 </div>
             </div>
@@ -164,69 +166,52 @@
     </div>
 
     <div class="row g-3 mb-4">
-        <div class="col-xl-6">
+        <div class="col-xl-8">
             <div class="card report-card border-0 shadow-sm h-100">
-                <div class="card-header bg-white border-0 d-flex justify-content-between align-items-start pt-4 px-4">
+                <div class="card-header bg-white border-0 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 pt-4 px-4">
                     <div>
-                        <h5 class="card-title mb-1">Top Forms by Responses</h5>
-                        <p class="card-subtitle mb-0">Response အများဆုံး Form များ</p>
+                        <h5 class="card-title mb-1">Branch Submission Overview</h5>
+                        <p class="card-subtitle mb-0">Branch တစ်ခုချင်းစီ၏ all-form submission activity</p>
                     </div>
-                    <a href="javascript:void(0)" class="small text-decoration-none">View all</a>
-                </div>
-                <div class="card-body px-4">
-                    <div class="chart-medium"><canvas id="topFormsChart"></canvas></div>
-                </div>
-            </div>
-        </div>
-        <div class="col-xl-6">
-            <div class="card report-card border-0 shadow-sm h-100">
-                <div class="card-header bg-white border-0 d-flex justify-content-between align-items-start pt-4 px-4">
-                    <div>
-                        <h5 class="card-title mb-1">Branch Performance</h5>
-                        <p class="card-subtitle mb-0">Branch အလိုက် response နှင့် coverage နှိုင်းယှဉ်ချက်</p>
+                    <div class="input-group search-box">
+                        <span class="input-group-text bg-white border-end-0"><i class="fas fa-search text-muted"></i></span>
+                        <input type="text" class="form-control border-start-0" placeholder="Filter branch...">
                     </div>
-                    <span class="small text-muted">Top 5 branches</span>
                 </div>
                 <div class="card-body px-4 pt-2">
                     <div class="table-responsive">
                         <table class="table align-middle report-table mb-0">
-                            <thead><tr><th>Branch</th><th>Responses</th><th>Share</th><th>Trend</th></tr></thead>
+                            <thead><tr><th>#</th><th>Branch name</th><th>Submissions</th><th>Share of total</th><th>Last submission</th><th>Activity</th></tr></thead>
                             <tbody>
-                                <tr><td><span class="rank">1</span>Terminal M</td><td><strong>2,840</strong></td><td><div class="progress"><div class="progress-bar" style="width: 82%"></div></div><small>22.8%</small></td><td><span class="trend-up">+18.2%</span></td></tr>
-                                <tr><td><span class="rank">2</span>Lan Thit</td><td><strong>2,215</strong></td><td><div class="progress"><div class="progress-bar" style="width: 64%"></div></div><small>17.7%</small></td><td><span class="trend-up">+9.4%</span></td></tr>
-                                <tr><td><span class="rank">3</span>East Dagon</td><td><strong>1,920</strong></td><td><div class="progress"><div class="progress-bar" style="width: 55%"></div></div><small>15.4%</small></td><td><span class="trend-up">+6.8%</span></td></tr>
-                                <tr><td><span class="rank">4</span>Mawlamyine</td><td><strong>1,645</strong></td><td><div class="progress"><div class="progress-bar" style="width: 47%"></div></div><small>13.2%</small></td><td><span class="trend-down">-2.1%</span></td></tr>
-                                <tr><td><span class="rank">5</span>Nay Pyi Taw</td><td><strong>1,310</strong></td><td><div class="progress"><div class="progress-bar" style="width: 38%"></div></div><small>10.5%</small></td><td><span class="trend-up">+3.6%</span></td></tr>
+                                <tr><td>1</td><td><strong>Terminal M</strong></td><td><strong>2,840</strong></td><td><div class="progress branch-progress"><div class="progress-bar" style="width: 82%"></div></div><small>22.8%</small></td><td>5 min ago</td><td><span class="status-pill active">Active today</span></td></tr>
+                                <tr><td>2</td><td><strong>Lan Thit</strong></td><td><strong>2,215</strong></td><td><div class="progress branch-progress"><div class="progress-bar" style="width: 64%"></div></div><small>17.7%</small></td><td>18 min ago</td><td><span class="status-pill active">Active today</span></td></tr>
+                                <tr><td>3</td><td><strong>East Dagon</strong></td><td><strong>1,920</strong></td><td><div class="progress branch-progress"><div class="progress-bar" style="width: 55%"></div></div><small>15.4%</small></td><td>42 min ago</td><td><span class="status-pill active">Active today</span></td></tr>
+                                <tr><td>4</td><td><strong>Mawlamyine</strong></td><td><strong>1,645</strong></td><td><div class="progress branch-progress"><div class="progress-bar" style="width: 47%"></div></div><small>13.2%</small></td><td>3 hrs ago</td><td><span class="status-pill quiet">Quiet</span></td></tr>
+                                <tr><td>5</td><td><strong>Nay Pyi Taw</strong></td><td><strong>1,310</strong></td><td><div class="progress branch-progress"><div class="progress-bar" style="width: 38%"></div></div><small>10.5%</small></td><td>Yesterday</td><td><span class="status-pill inactive">No activity today</span></td></tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-
-    <div class="card report-card border-0 shadow-sm mb-4">
-        <div class="card-header bg-white border-0 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 pt-4 px-4">
-            <div>
-                <h5 class="card-title mb-1">Form Performance Details</h5>
-                <p class="card-subtitle mb-0">Form တစ်ခုချင်းစီ၏ အဓိက performance data</p>
-            </div>
-            <div class="input-group search-box">
-                <span class="input-group-text bg-white border-end-0"><i class="fas fa-search text-muted"></i></span>
-                <input type="text" class="form-control border-start-0" placeholder="Search form...">
-            </div>
-        </div>
-        <div class="card-body px-4 pt-2">
-            <div class="table-responsive">
-                <table class="table align-middle report-table detail-table mb-0">
-                    <thead><tr><th>Form name</th><th>Status</th><th>Responses</th><th>Completion</th><th>Branches</th><th>Last response</th><th></th></tr></thead>
-                    <tbody>
-                        <tr><td><div class="form-name"><span class="form-icon bg-primary-subtle text-primary"><i class="fas fa-smile"></i></span><div><strong>Customer Satisfaction Survey</strong><small>12 questions · Rating & choice</small></div></div></td><td><span class="status-pill active">Active</span></td><td><strong>4,286</strong></td><td><strong>91.2%</strong><div class="mini-progress"><span style="width:91.2%"></span></div></td><td>15 / 16</td><td>5 min ago</td><td><i class="fas fa-ellipsis-h text-muted"></i></td></tr>
-                        <tr><td><div class="form-name"><span class="form-icon bg-success-subtle text-success"><i class="fas fa-truck"></i></span><div><strong>Delivery Service Feedback</strong><small>8 questions · Choice & text</small></div></div></td><td><span class="status-pill active">Active</span></td><td><strong>3,124</strong></td><td><strong>86.4%</strong><div class="mini-progress"><span style="width:86.4%"></span></div></td><td>12 / 16</td><td>18 min ago</td><td><i class="fas fa-ellipsis-h text-muted"></i></td></tr>
-                        <tr><td><div class="form-name"><span class="form-icon bg-warning-subtle text-warning"><i class="fas fa-box-open"></i></span><div><strong>Product Experience Survey</strong><small>15 questions · Mixed types</small></div></div></td><td><span class="status-pill active">Active</span></td><td><strong>2,708</strong></td><td><strong>78.9%</strong><div class="mini-progress"><span style="width:78.9%"></span></div></td><td>14 / 16</td><td>32 min ago</td><td><i class="fas fa-ellipsis-h text-muted"></i></td></tr>
-                        <tr><td><div class="form-name"><span class="form-icon bg-secondary-subtle text-secondary"><i class="fas fa-headset"></i></span><div><strong>After-sales Service Review</strong><small>10 questions · Rating & text</small></div></div></td><td><span class="status-pill draft">Paused</span></td><td><strong>1,498</strong></td><td><strong>72.5%</strong><div class="mini-progress"><span style="width:72.5%"></span></div></td><td>9 / 16</td><td>2 days ago</td><td><i class="fas fa-ellipsis-h text-muted"></i></td></tr>
-                    </tbody>
-                </table>
+        <div class="col-xl-4">
+            <div class="card report-card border-0 shadow-sm h-100">
+                <div class="card-header bg-white border-0 d-flex justify-content-between align-items-start pt-4 px-4">
+                    <div>
+                        <h5 class="card-title mb-1">Recent Submissions</h5>
+                        <p class="card-subtitle mb-0">Form အားလုံးမှ နောက်ဆုံးဝင်ရောက်ထားသော submissions</p>
+                    </div>
+                    <a href="javascript:void(0)" class="small text-decoration-none text-nowrap">View all</a>
+                </div>
+                <div class="card-body px-4 pt-2">
+                    <div class="recent-list">
+                        <div class="recent-item"><span class="recent-icon"><i class="fas fa-user"></i></span><div class="recent-main"><strong>U Kyaw Zin</strong><small>#SR-12480 · Customer Survey</small><span><i class="fas fa-map-marker-alt"></i> Terminal M</span></div><time>5 min ago</time></div>
+                        <div class="recent-item"><span class="recent-icon"><i class="fas fa-user"></i></span><div class="recent-main"><strong>Daw Su Myat</strong><small>#SR-12479 · Delivery Feedback</small><span><i class="fas fa-map-marker-alt"></i> Lan Thit</span></div><time>18 min ago</time></div>
+                        <div class="recent-item"><span class="recent-icon anonymous"><i class="fas fa-user-secret"></i></span><div class="recent-main"><strong>Anonymous respondent</strong><small>#SR-12478 · Product Survey</small><span><i class="fas fa-map-marker-alt"></i> East Dagon</span></div><time>42 min ago</time></div>
+                        <div class="recent-item"><span class="recent-icon"><i class="fas fa-user"></i></span><div class="recent-main"><strong>Daw Aye Chan</strong><small>#SR-12477 · Service Review</small><span><i class="fas fa-map-marker-alt"></i> Nay Pyi Taw</span></div><time>1 hr ago</time></div>
+                        <div class="recent-item"><span class="recent-icon anonymous"><i class="fas fa-user-secret"></i></span><div class="recent-main"><strong>Anonymous respondent</strong><small>#SR-12476 · Store Visit Form</small><span><i class="fas fa-map-marker-alt"></i> Mawlamyine</span></div><time>3 hrs ago</time></div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -236,7 +221,7 @@
             <span class="note-icon"><i class="fas fa-info-circle"></i></span>
             <div>
                 <h6 class="mb-1">Demo report တွင် ထည့်သွင်းပြသထားသည့် data များ</h6>
-                <p class="mb-0">Form / Branch / Date / Status filters, total responses, active forms, completion rate, branch coverage, daily response trend, complete/partial status, top forms, branch ranking နှင့် form တစ်ခုချင်းစီ၏ performance details များ ပါဝင်ပါသည်။ ယခုမြင်နေရသော ကိန်းဂဏန်းများသည် design review အတွက် sample data များဖြစ်ပါသည်။</p>
+                <p class="mb-0">Form / Branch / Date filters, total submissions, today's submissions, active forms, active branches, branch-wise totals, daily submission trend, branch activity နှင့် recent submissions များ ပါဝင်ပါသည်။ Rating, feedback score နှင့် question type ဆိုင်ရာ metric များကို မထည့်ထားပါ။ ယခုမြင်နေရသော ကိန်းဂဏန်းများသည် design review အတွက် sample data များဖြစ်ပါသည်။</p>
             </div>
         </div>
     </div>
@@ -269,23 +254,21 @@
     .card-subtitle { color: #8a94a6; font-size: .77rem; }
     .info-chip { color: #4f46e5; background: #efefff; border-radius: 20px; padding: .35rem .6rem; font-size: .67rem; font-weight: 700; white-space: nowrap; }
     .info-chip i { font-size: .45rem; }
-    .chart-large { height: 285px; }.chart-medium { height: 285px; }.chart-donut { height: 210px; max-width: 250px; }
-    .status-list > div { display: flex; align-items: center; justify-content: space-between; padding: .58rem 0; border-top: 1px solid #f0f2f6; font-size: .8rem; }
-    .status-list strong { color: #384155; }.status-list small { color: #9aa2b1; font-weight: 500; margin-left: .25rem; }
-    .status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: .5rem; }.dot-green { background: #27b777; }.dot-orange { background: #f0a044; }.dot-gray { background: #c6cbd5; }
+    .chart-large { height: 285px; }
+    .daily-summary { border-top: 1px solid #edf0f4; display: flex; gap: 1rem; justify-content: space-between; margin-top: .8rem; padding-top: .8rem; }
+    .daily-summary div { display: flex; flex-direction: column; }.daily-summary span { color: #929bad; font-size: .67rem; }.daily-summary strong { color: #384155; font-size: .76rem; margin-top: .15rem; }
     .report-table { color: #4f596d; font-size: .78rem; }
     .report-table thead th { color: #929bad; border-bottom-color: #edf0f4; font-size: .68rem; font-weight: 800; padding: .8rem .65rem; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
     .report-table tbody td { border-bottom-color: #f0f2f5; padding: .85rem .65rem; white-space: nowrap; }
-    .rank { align-items: center; background: #f0f2f7; border-radius: 50%; color: #727d91; display: inline-flex; font-size: .65rem; font-weight: 700; height: 24px; justify-content: center; margin-right: .55rem; width: 24px; }
     .report-table .progress { display: inline-flex; height: 5px; width: 70px; margin-right: .4rem; vertical-align: middle; background: #eef0f5; }.report-table .progress-bar { background: #6963e8; border-radius: 10px; }
-    .report-table td small { color: #9aa2b1; }.trend-up, .trend-down { font-size: .72rem; font-weight: 700; }.trend-down { color: #e05260; }
+    .report-table .branch-progress { width: 105px; }.report-table td small { color: #9aa2b1; }
     .search-box { max-width: 240px; }.search-box .form-control, .search-box .input-group-text { font-size: .8rem; }
-    .form-name { display: flex; align-items: center; gap: .7rem; min-width: 250px; }.form-name strong, .form-name small { display: block; }.form-name strong { color: #333c4f; font-size: .78rem; }.form-name small { font-size: .67rem; margin-top: .16rem; }
-    .form-icon { width: 34px; height: 34px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; }
-    .status-pill { border-radius: 20px; display: inline-block; font-size: .67rem; font-weight: 700; padding: .27rem .55rem; }.status-pill.active { color: #148859; background: #e4f7ee; }.status-pill.draft { color: #7e8798; background: #eef0f3; }
-    .mini-progress { background: #edf0f4; border-radius: 10px; height: 4px; margin-top: .35rem; width: 75px; }.mini-progress span { background: #55bd8d; border-radius: inherit; display: block; height: 100%; }
+    .status-pill { border-radius: 20px; display: inline-block; font-size: .65rem; font-weight: 700; padding: .27rem .55rem; }.status-pill.active { color: #148859; background: #e4f7ee; }.status-pill.quiet { color: #a26717; background: #fff3d8; }.status-pill.inactive { color: #8b5360; background: #f7e9ec; }
+    .recent-list { display: flex; flex-direction: column; }.recent-item { align-items: center; border-bottom: 1px solid #edf0f4; display: grid; gap: .65rem; grid-template-columns: 34px minmax(0, 1fr) auto; padding: .78rem 0; }.recent-item:last-child { border-bottom: 0; }
+    .recent-icon { align-items: center; background: #e8f1ff; border-radius: 50%; color: #377cf6; display: inline-flex; height: 34px; justify-content: center; width: 34px; }.recent-icon.anonymous { background: #f0f1f4; color: #7e8798; }
+    .recent-main { min-width: 0; }.recent-main strong, .recent-main small, .recent-main span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }.recent-main strong { color: #384155; font-size: .75rem; }.recent-main small { color: #8892a5; font-size: .65rem; margin-top: .13rem; }.recent-main span { color: #a0a8b7; font-size: .62rem; margin-top: .2rem; }.recent-main span i { margin-right: .25rem; }.recent-item time { color: #929bad; font-size: .64rem; white-space: nowrap; }
     .data-note { background: linear-gradient(100deg, #eef0ff, #f6f7ff); border-radius: 13px; color: #526077; }.data-note h6 { color: #343d63; font-size: .85rem; font-weight: 750; }.data-note p { font-size: .76rem; line-height: 1.7; }.note-icon { color: #625cdf; font-size: 1.1rem; }
-    @media (max-width: 575.98px) { .report-title { font-size: 1.35rem; }.chart-large, .chart-medium { height: 240px; }.metric-period { display: block; margin: .2rem 0 0; } }
+    @media (max-width: 575.98px) { .report-title { font-size: 1.35rem; }.chart-large { height: 240px; }.metric-period { display: block; margin: .2rem 0 0; }.recent-item { grid-template-columns: 30px minmax(0, 1fr); }.recent-item time { grid-column: 2; } }
 </style>
 @endsection
 
@@ -301,28 +284,22 @@ document.addEventListener('DOMContentLoaded', function () {
         scales: { x: { grid: { display: false }, ticks: { color: tickColor, font: { size: 10 } }, border: { display: false } }, y: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: tickColor, font: { size: 10 }, precision: 0 }, border: { display: false } } }
     };
 
-    new Chart(document.getElementById('responseTrendChart'), {
-        type: 'line',
+    new Chart(document.getElementById('branchSubmissionsChart'), {
+        type: 'bar',
         data: {
-            labels: ['Nov 1', 'Nov 2', 'Nov 3', 'Nov 4', 'Nov 5', 'Nov 6', 'Nov 7', 'Nov 8', 'Nov 9', 'Nov 10', 'Nov 11', 'Nov 12', 'Nov 13', 'Nov 14'],
-            datasets: [{ label: 'Responses', data: [620, 710, 680, 845, 790, 920, 870, 1040, 980, 1120, 1060, 1180, 1095, 1250], borderColor: '#5851df', backgroundColor: 'rgba(88,81,223,.10)', fill: true, tension: .38, pointRadius: 0, pointHoverRadius: 4, borderWidth: 2.5 }]
+            labels: ['Terminal M', 'Lan Thit', 'East Dagon', 'Mawlamyine', 'Nay Pyi Taw', 'Bago', 'South Dagon', 'Danyin Gone'],
+            datasets: [{ label: 'Submissions', data: [2840, 2215, 1920, 1645, 1310, 1085, 870, 595], backgroundColor: '#3478f6', borderRadius: 6, barThickness: 24 }]
         },
         options: baseOptions
     });
 
-    new Chart(document.getElementById('responseStatusChart'), {
-        type: 'doughnut',
-        data: { labels: ['Complete', 'Partial', 'No contact info'], datasets: [{ data: [84.6, 10.1, 5.3], backgroundColor: ['#27b777', '#f0a044', '#c6cbd5'], borderWidth: 0, hoverOffset: 3 }] },
-        options: { responsive: true, maintainAspectRatio: false, cutout: '72%', plugins: { legend: { display: false }, tooltip: { callbacks: { label: function(context) { return ' ' + context.label + ': ' + context.raw + '%'; } } } } }
-    });
-
-    new Chart(document.getElementById('topFormsChart'), {
-        type: 'bar',
+    new Chart(document.getElementById('dailySubmissionChart'), {
+        type: 'line',
         data: {
-            labels: ['Customer Satisfaction', 'Delivery Service', 'Product Experience', 'After-sales Service', 'Store Visit'],
-            datasets: [{ data: [4286, 3124, 2708, 1498, 864], backgroundColor: ['#5851df', '#6d67e8', '#8580ef', '#a09cf3', '#b9b6f6'], borderRadius: 6, barThickness: 18 }]
+            labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+            datasets: [{ label: 'Submissions', data: [72, 89, 78, 121, 103, 142, 135], borderColor: '#3478f6', backgroundColor: 'rgba(52,120,246,.12)', fill: true, tension: .38, pointRadius: 2, pointHoverRadius: 4, borderWidth: 2.5 }]
         },
-        options: { ...baseOptions, indexAxis: 'y', scales: { x: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: tickColor, font: { size: 10 } }, border: { display: false } }, y: { grid: { display: false }, ticks: { color: '#5f697c', font: { size: 10 } }, border: { display: false } } } }
+        options: baseOptions
     });
 });
 </script>

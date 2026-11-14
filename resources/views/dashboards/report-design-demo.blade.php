@@ -170,24 +170,47 @@
             <div class="card report-card border-0 shadow-sm h-100">
                 <div class="card-header bg-white border-0 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 pt-4 px-4">
                     <div>
-                        <h5 class="card-title mb-1">Branch Submission Overview</h5>
-                        <p class="card-subtitle mb-0">Branch တစ်ခုချင်းစီ၏ all-form submission activity</p>
+                        <h5 class="card-title mb-1">Form Configuration Overview</h5>
+                        <p class="card-subtitle mb-0">System ထဲရှိ Form များ၏ structure နှင့် collection setting များ</p>
                     </div>
                     <div class="input-group search-box">
                         <span class="input-group-text bg-white border-end-0"><i class="fas fa-search text-muted"></i></span>
-                        <input type="text" class="form-control border-start-0" placeholder="Filter branch...">
+                        <input type="text" class="form-control border-start-0" placeholder="Search form...">
                     </div>
                 </div>
                 <div class="card-body px-4 pt-2">
                     <div class="table-responsive">
                         <table class="table align-middle report-table mb-0">
-                            <thead><tr><th>#</th><th>Branch name</th><th>Submissions</th><th>Share of total</th><th>Last submission</th><th>Activity</th></tr></thead>
+                            <thead><tr><th>Form name</th><th>Structure</th><th>Branch collection</th><th>Email notification</th><th>Owner</th><th>Status</th></tr></thead>
                             <tbody>
-                                <tr><td>1</td><td><strong>Terminal M</strong></td><td><strong>2,840</strong></td><td><div class="progress branch-progress"><div class="progress-bar" style="width: 82%"></div></div><small>22.8%</small></td><td>5 min ago</td><td><span class="status-pill active">Active today</span></td></tr>
-                                <tr><td>2</td><td><strong>Lan Thit</strong></td><td><strong>2,215</strong></td><td><div class="progress branch-progress"><div class="progress-bar" style="width: 64%"></div></div><small>17.7%</small></td><td>18 min ago</td><td><span class="status-pill active">Active today</span></td></tr>
-                                <tr><td>3</td><td><strong>East Dagon</strong></td><td><strong>1,920</strong></td><td><div class="progress branch-progress"><div class="progress-bar" style="width: 55%"></div></div><small>15.4%</small></td><td>42 min ago</td><td><span class="status-pill active">Active today</span></td></tr>
-                                <tr><td>4</td><td><strong>Mawlamyine</strong></td><td><strong>1,645</strong></td><td><div class="progress branch-progress"><div class="progress-bar" style="width: 47%"></div></div><small>13.2%</small></td><td>3 hrs ago</td><td><span class="status-pill quiet">Quiet</span></td></tr>
-                                <tr><td>5</td><td><strong>Nay Pyi Taw</strong></td><td><strong>1,310</strong></td><td><div class="progress branch-progress"><div class="progress-bar" style="width: 38%"></div></div><small>10.5%</small></td><td>Yesterday</td><td><span class="status-pill inactive">No activity today</span></td></tr>
+                                <tr>
+                                    <td><div class="config-form"><span class="config-icon"><i class="fas fa-file-alt"></i></span><div><strong>Customer Survey Form</strong><small>Updated 2 hours ago</small></div></div></td>
+                                    <td><strong>3</strong> sections <span class="meta-separator">·</span> <strong>12</strong> questions</td>
+                                    <td><span class="setting-chip enabled"><i class="fas fa-check"></i> Enabled</span></td>
+                                    <td><span class="setting-chip enabled"><i class="fas fa-bell"></i> On</span></td>
+                                    <td>Admin</td><td><span class="status-pill active">Active</span></td>
+                                </tr>
+                                <tr>
+                                    <td><div class="config-form"><span class="config-icon green"><i class="fas fa-file-alt"></i></span><div><strong>PRO1 Global CV Form</strong><small>Updated yesterday</small></div></div></td>
+                                    <td><strong>4</strong> sections <span class="meta-separator">·</span> <strong>18</strong> questions</td>
+                                    <td><span class="setting-chip enabled"><i class="fas fa-check"></i> Enabled</span></td>
+                                    <td><span class="setting-chip disabled"><i class="fas fa-bell-slash"></i> Off</span></td>
+                                    <td>HR Team</td><td><span class="status-pill active">Active</span></td>
+                                </tr>
+                                <tr>
+                                    <td><div class="config-form"><span class="config-icon orange"><i class="fas fa-file-alt"></i></span><div><strong>Delivery Service Form</strong><small>Updated 3 days ago</small></div></div></td>
+                                    <td><strong>2</strong> sections <span class="meta-separator">·</span> <strong>8</strong> questions</td>
+                                    <td><span class="setting-chip enabled"><i class="fas fa-check"></i> Enabled</span></td>
+                                    <td><span class="setting-chip enabled"><i class="fas fa-bell"></i> On</span></td>
+                                    <td>Operation</td><td><span class="status-pill active">Active</span></td>
+                                </tr>
+                                <tr>
+                                    <td><div class="config-form"><span class="config-icon gray"><i class="fas fa-file-alt"></i></span><div><strong>Internal Staff Survey</strong><small>Updated 1 week ago</small></div></div></td>
+                                    <td><strong>2</strong> sections <span class="meta-separator">·</span> <strong>10</strong> questions</td>
+                                    <td><span class="setting-chip disabled"><i class="fas fa-minus"></i> Not used</span></td>
+                                    <td><span class="setting-chip disabled"><i class="fas fa-bell-slash"></i> Off</span></td>
+                                    <td>Admin</td><td><span class="status-pill quiet">Inactive</span></td>
+                                </tr>
                             </tbody>
                         </table>
                     </div>
@@ -221,7 +244,7 @@
             <span class="note-icon"><i class="fas fa-info-circle"></i></span>
             <div>
                 <h6 class="mb-1">Demo report တွင် ထည့်သွင်းပြသထားသည့် data များ</h6>
-                <p class="mb-0">Form / Branch / Date filters, total submissions, today's submissions, active forms, active branches, branch-wise totals, daily submission trend, branch activity နှင့် recent submissions များ ပါဝင်ပါသည်။ Rating, feedback score နှင့် question type ဆိုင်ရာ metric များကို မထည့်ထားပါ။ ယခုမြင်နေရသော ကိန်းဂဏန်းများသည် design review အတွက် sample data များဖြစ်ပါသည်။</p>
+                <p class="mb-0">Form / Branch / Date filters, total submissions, today's submissions, active forms, active branches, branch-wise totals, daily submission trend, form configuration နှင့် recent submissions များ ပါဝင်ပါသည်။ Form configuration တွင် sections/questions count, branch collection, email notification, owner, updated time နှင့် status တို့ကို ပြထားပါသည်။ ယခုမြင်နေရသော ကိန်းဂဏန်းများသည် design review အတွက် sample data များဖြစ်ပါသည်။</p>
             </div>
         </div>
     </div>
@@ -260,9 +283,11 @@
     .report-table { color: #4f596d; font-size: .78rem; }
     .report-table thead th { color: #929bad; border-bottom-color: #edf0f4; font-size: .68rem; font-weight: 800; padding: .8rem .65rem; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
     .report-table tbody td { border-bottom-color: #f0f2f5; padding: .85rem .65rem; white-space: nowrap; }
-    .report-table .progress { display: inline-flex; height: 5px; width: 70px; margin-right: .4rem; vertical-align: middle; background: #eef0f5; }.report-table .progress-bar { background: #6963e8; border-radius: 10px; }
-    .report-table .branch-progress { width: 105px; }.report-table td small { color: #9aa2b1; }
+    .report-table td small { color: #9aa2b1; }
     .search-box { max-width: 240px; }.search-box .form-control, .search-box .input-group-text { font-size: .8rem; }
+    .config-form { align-items: center; display: flex; gap: .6rem; min-width: 190px; }.config-form strong, .config-form small { display: block; }.config-form strong { color: #384155; font-size: .75rem; }.config-form small { color: #9aa2b1; font-size: .63rem; margin-top: .15rem; }
+    .config-icon { align-items: center; background: #e8f1ff; border-radius: 8px; color: #377cf6; display: inline-flex; height: 32px; justify-content: center; width: 32px; }.config-icon.green { background: #e4f7ee; color: #15905e; }.config-icon.orange { background: #fff1df; color: #dd862c; }.config-icon.gray { background: #eff1f4; color: #7e8798; }
+    .meta-separator { color: #c2c7d1; margin: 0 .2rem; }.setting-chip { border-radius: 20px; display: inline-flex; align-items: center; gap: .3rem; font-size: .64rem; font-weight: 700; padding: .27rem .5rem; }.setting-chip.enabled { background: #e8f6ef; color: #16875a; }.setting-chip.disabled { background: #f0f1f4; color: #7e8798; }
     .status-pill { border-radius: 20px; display: inline-block; font-size: .65rem; font-weight: 700; padding: .27rem .55rem; }.status-pill.active { color: #148859; background: #e4f7ee; }.status-pill.quiet { color: #a26717; background: #fff3d8; }.status-pill.inactive { color: #8b5360; background: #f7e9ec; }
     .recent-list { display: flex; flex-direction: column; }.recent-item { align-items: center; border-bottom: 1px solid #edf0f4; display: grid; gap: .65rem; grid-template-columns: 34px minmax(0, 1fr) auto; padding: .78rem 0; }.recent-item:last-child { border-bottom: 0; }
     .recent-icon { align-items: center; background: #e8f1ff; border-radius: 50%; color: #377cf6; display: inline-flex; height: 34px; justify-content: center; width: 34px; }.recent-icon.anonymous { background: #f0f1f4; color: #7e8798; }

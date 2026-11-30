@@ -22,7 +22,7 @@ class FormsController extends Controller
     public function index()
     {
             $this->authorize('view',Form::class);
-        $forms = Form::paginate(10);
+        $forms = Form::orderBy('id','desc')->paginate(10);
         return view("forms.index",compact("forms"));
     }
     public function create()

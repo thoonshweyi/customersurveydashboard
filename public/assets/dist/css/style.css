@@ -332,13 +332,20 @@ table#mytable th, table#mytable td{
     width: 80%;
     font-size: 12px;
 }
-.add-option,.importmodalbtn{
-    font-size: 12px;
-    padding: 6px 12px;
+.add-option, .add-other {
+    font-size: 13px;
+    padding: 4px 6px;
+    text-decoration: none;
 }
-.add-option:hover{
+
+.add-option {
+    color: #5f6368;
+}
+
+.add-option:hover {
     border-bottom: 1px solid #777;
     cursor: text;
+    color: #202124;
 }
 .section-header{
     display: inline-block;
@@ -460,3 +467,81 @@ a {
   box-shadow: inset 0 0 0 9999px var(--bs-table-accent-bg);
 }
 /* End Survey Response */
+
+
+
+
+
+.add-other {
+    color: #1a73e8;
+    font-weight: 500;
+    border-radius: 4px;
+}
+.add-other:hover {
+    background-color: rgba(26, 115, 232, 0.08);
+    color: #1557b0;
+}
+
+/* 2. Add Option နှင့် Import Icon ကြားမှ ဒေါင်လိုက်မျဉ်းကြောင်း */
+.vertical-divider {
+    width: 1px;
+    height: 20px;
+    background-color: #dadce0;
+    margin: 0 12px;
+    display: inline-block;
+}
+
+/* 3. Import Icon Button */
+.import-icon-btn {
+    color: #5f6368;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+.import-icon-btn:hover {
+    background-color: #f1f3f4;
+    color: #202124;
+}
+
+/* 4. Card အောက်ခြေ Footer (Duplicate, Delete, Required) */
+.card-footer-tools {
+    border-top: 1px solid #dadce0;
+    margin-top: 1.5rem;
+    padding-top: 0.75rem;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+}
+
+.footer-icon-btn {
+    color: #5f6368;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+.footer-icon-btn:hover {
+    background-color: #f1f3f4;
+    color: #202124;
+}
+
+/* 5. Required Switch အရောင် (Google Form ခရမ်းရောင်/အပြာရောင်) */
+.required-switch .form-check-input {
+    width: 2.2em;
+    height: 1.15em;
+    cursor: pointer;
+}
+.required-switch .form-check-input:checked {
+    background-color: #0d6efd; /* Theme အပြာရောင် (သို့) #673ab7 သုံးနိုင်သည် */
+    border-color: #0d6efd;
+}

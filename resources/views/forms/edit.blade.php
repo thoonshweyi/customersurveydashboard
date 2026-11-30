@@ -217,19 +217,21 @@
                                                                         </div>
                                                                     @endforeach
 
-                                                                    {{-- @if($question["import_options"] == null) --}}
-                                                                    <div class="d-flex align-items-center">
-                                                                        <i class="{{ $iconClass }} text-secondary fa-sm"></i>
-                                                                        <a class="add-option {{ $addOptionClass }}" href="javascript:void(0)">Add Option</a>
-                                                                        <span>or</span>
-                                                                        <a href="#importmodal" data-bs-toggle='modal' class="importmodalbtn">Import Questions</a>
+                                                                    <div class="d-flex align-items-center mt-2">
+                                                                        <i class="{{ $iconClass }} text-secondary fa-sm me-0"></i>
+                                                                        <a class="add-option {{ $addOptionClass }}" href="javascript:void(0)">Add option</a>
+
+                                                                        @if($question['type'] != 'selectbox')
+                                                                            <span class="text-muted small mx-1">or</span>
+                                                                            <a class="{{ $addOptionClass }} fw-bold add-other" href="javascript:void(0)">add "Other"</a>
+                                                                        @endif
+
+                                                                        <span class="vertical-divider"></span>
+                                                                        <a href="#importmodal" data-bs-toggle="modal" class="import-icon-btn text-primary importmodalbtn" title="Import Questions / Options">
+                                                                            <i class="fas fa-file-import fa-sm"></i>
+                                                                        </a>
                                                                     </div>
-                                                                    {{-- @else
-                                                                    <div class="d-flex align-items-center">
-                                                                        <i class="{{ $iconClass }} text-secondary fa-sm"></i>
-                                                                         <a href="{{ route("questions.refresh",$question['id']) }}" class="importmodalbtn">Refresh options as "{{ $question["import_options"] }}" table</a>
-                                                                    </div>
-                                                                    @endif --}}
+
                                                                 @elseif ($question['type'] == 'rating')
                                                                     <div class="d-flex justify-content-around align-items-center mb-2">
                                                                             @foreach ($question['options'] as $optionIndex =>$option)
@@ -270,6 +272,34 @@
                                                             <div class="divider-lines"></div>
                                                         </i>
                                                     </a>
+                                                </div>
+
+                                                <div class="card-footer-tools">
+                                                    <a href="javascript:void(0)" class="footer-icon-btn duplicate-btn" title="Duplicate">
+                                                        <i class="far fa-copy"></i>
+                                                    </a>
+                                                    <a href="javascript:void(0)" class="footer-icon-btn remove-btns" title="Delete">
+                                                        <i class="far fa-trash-alt"></i>
+                                                    </a>
+
+                                                    <span class="vertical-divider"></span>
+
+                                                    <div class="d-flex align-items-center gap-2 required-switch">
+                                                        <label class="form-check-label small text-secondary mb-0" for="required_{{ $sectionIndex }}_{{ $questionIndex }}">
+                                                            Required
+                                                        </label>
+                                                        <div class="form-check form-switch m-0">
+                                                            <input 
+                                                                class="form-check-input" 
+                                                                type="checkbox" 
+                                                                role="switch" 
+                                                                id="required_{{ $sectionIndex }}_{{ $questionIndex }}"
+                                                                name="sections[{{ $sectionIndex }}][questions][{{ $questionIndex }}][is_required]" 
+                                                                value="1"
+                                                                {{ !empty($question['is_required']) ? 'checked' : '' }}
+                                                            >
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
                                         @endforeach

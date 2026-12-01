@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Jobs\SurveyResponseMailBoxJob;
 use App\Models\Answer;
+use App\Models\Option;
 use App\Models\Question;
 use App\Models\Responder;
 use App\Models\SurveyResponse;
@@ -32,6 +33,7 @@ class SurveyResponsesController extends Controller
      */
     public function store(Request $request)
     {
+        Log::info($request);
         Log::info($request->questionfiles);
         $validator = Validator::make($request->all(), [
             'form_id' => 'required|exists:forms,id',
@@ -84,8 +86,25 @@ class SurveyResponsesController extends Controller
                         'question_id' => $questionId,
                         'text' => $answerData,
                     ]);
-                }
+                }          
             }
+
+            // Start Store Other Option Text
+            foreach ($request->input('other_texts', []) as $questionId => $text) {
+                $otherOptionId = Option::where('question_id', $questionId)
+                    ->where('is_other', true)
+                    ->value('id');
+
+                if ($otherOptionId === null) {
+                    continue;
+                }
+
+                Answer::where('survey_response_id', $surveyresponse->id)
+                    ->where('question_id', $questionId)
+                    ->where('option_id', $otherOptionId)
+                    ->update(['text' => trim((string) $text)]);
+            }
+            // End Store Other Option Text
 
             // Start Profile
             // $user = Auth::user();

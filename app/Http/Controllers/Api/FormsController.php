@@ -57,6 +57,7 @@ class FormsController extends Controller
                                     'id' => $option->id,
                                     'name' => $option->name,
                                     'value' => $option->value,
+                                    'is_other' =>  $option->is_other
                                 ];
                             })->toArray(),
                         ];

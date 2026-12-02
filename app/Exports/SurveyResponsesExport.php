@@ -3,13 +3,14 @@
 namespace App\Exports;
 
 use App\Models\Question;
-use Maatwebsite\Excel\Events\AfterSheet;
-use Maatwebsite\Excel\Concerns\WithEvents;
-use Maatwebsite\Excel\Concerns\WithHeadings;
-use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
-use PhpOffice\PhpSpreadsheet\Style\Alignment;
+use Illuminate\Support\Facades\Log;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithColumnWidths;
+use Maatwebsite\Excel\Concerns\WithEvents;
+use Maatwebsite\Excel\Concerns\WithHeadings;
+use Maatwebsite\Excel\Events\AfterSheet;
+use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
+use PhpOffice\PhpSpreadsheet\Style\Alignment;
 
 class SurveyResponsesExport implements FromCollection, WithHeadings, WithColumnWidths, WithEvents
 {
@@ -24,7 +25,7 @@ class SurveyResponsesExport implements FromCollection, WithHeadings, WithColumnW
     {
         $this->surveyresponses = $surveyresponse;
         $this->form_id = $form_id;
-        $this->questions = Question::where('form_id', $form_id)->get();
+        $this->questions = Question::where('form_id', $form_id)->orderBy('id','asc')->get();
 
         $totalStatic = count($this->staticColumns);
         $this->totalColumns = $totalStatic + count($this->questions);
@@ -45,10 +46,9 @@ class SurveyResponsesExport implements FromCollection, WithHeadings, WithColumnW
                 $answers = $answersGrouped->get($question->id);
                 // dd($question);
 
-
                 $answervalues = $answers?->map(function ($answer) use ($question) {
-                    // return ($answer->text) ? $answer->text : optional($answer->option)->name;
-                    $answerValue = $answer->text ?? optional($answer->option)->name;
+                    $answerValue = $answer->text
+                                    ?? $answer->option()->withTrashed()->first()?->name;
                     if($question->type == 'file'){
                         $answerValue = asset($answerValue);
                     }

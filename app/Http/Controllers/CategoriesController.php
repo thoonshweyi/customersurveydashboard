@@ -23,7 +23,7 @@ class CategoriesController extends Controller
                 if(!empty($request->retailcategory)){
                     $result = $result->whereNotIN('id',[15]);
                 }
-                $result = $result->get();
+                $result = $result->orderBy('id','asc')->get();
                 return DataTables::of($result)
                     ->make(true);
             }

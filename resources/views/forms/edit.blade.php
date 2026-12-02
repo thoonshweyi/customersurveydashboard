@@ -1021,7 +1021,7 @@
                                                 name="sections[${sectionIndex}][questions][${questionIndex}][options][${optionIndex}][name]"
                                                 class="form-control underline-only option-input options"
                                                 placeholder="Option"
-                                                value = "${category.name}"
+                                                value = "${category.mm_name}"
                                             />
                                             <input type="hidden" name="sections[${sectionIndex}][questions][${questionIndex}][options][${optionIndex}][value]" value="${category.id}"/>
                                         </div>

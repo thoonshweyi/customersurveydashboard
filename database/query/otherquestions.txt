@@ -1,0 +1,7 @@
+SELECT * FROM public.options
+where question_id in (59,60,67,68,70,71,74,75,76,61,63)
+and name ilike '%အခြား%' 
+and deleted_at is null
+ORDER BY question_id DESC LIMIT 100
+
+74, 75 တွင် Other မထည့်ထားပါ

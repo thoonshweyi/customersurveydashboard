@@ -118,18 +118,16 @@
                                                             </div>
 
                                                             @if($option->is_other && $isChecked)
-                                                                @foreach($surveyresponse->questionanswers($question->id) as $questionanswer )
-                                                                    <input
-                                                                        type="text"
-                                                                        class="form-control underline-only"
-                                                                        value="{{ optional(
-                                                                            $surveyresponse->questionanswers($question->id)
-                                                                                ->firstWhere('option_id', $option->id)
-                                                                        )->text }}"
-                                                                        readonly
-                                                                        style="pointer-events: none; cursor: default;"
-                                                                    />
-                                                                @endforeach
+                                                                <input
+                                                                    type="text"
+                                                                    class="form-control underline-only"
+                                                                    value="{{ optional(
+                                                                        $surveyresponse->questionanswers($question->id)
+                                                                            ->firstWhere('option_id', $option->id)
+                                                                    )->text }}"
+                                                                    readonly
+                                                                    style="pointer-events: none; cursor: default;"
+                                                                />
                                                             @endif
                                                          @endforeach
                                                     @endif

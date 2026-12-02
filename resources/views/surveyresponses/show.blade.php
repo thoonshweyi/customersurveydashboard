@@ -95,10 +95,12 @@
 
 
                                                     @if($question->type == 'checkbox' || $question->type == 'radio' )
-                                                         @foreach ($question->options()->orderBy('sorting', 'asc')->orderBy('sorting', 'asc')->orderBy("id",'asc')->get()  as $optionIndex =>$option)
+                                                         @foreach ($question->options()->withTrashed()->orderBy('sorting', 'asc')->orderBy('sorting', 'asc')->orderBy("id",'asc')->get()  as $optionIndex =>$option)
                                                             @php 
                                                                 $isChecked = in_array($option->id, $questionanswers->pluck("option_id")->toArray());
+                                                                $isRemoved = $option->deleted_at !== null;
                                                             @endphp
+                                                            @if(!$isRemoved || $isChecked)
                                                             <div key={{ $option->id }}>
                                                                 <div key={{ $option->id }} class="form-check">
                                                                     <input
@@ -116,6 +118,7 @@
                                                                     </label>
                                                                 </div>
                                                             </div>
+                                                            @endif
 
                                                             @if($option->is_other && $isChecked)
                                                                 <input

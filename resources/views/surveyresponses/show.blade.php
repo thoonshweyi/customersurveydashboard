@@ -96,21 +96,41 @@
 
                                                     @if($question->type == 'checkbox' || $question->type == 'radio' )
                                                          @foreach ($question->options()->orderBy('sorting', 'asc')->orderBy('sorting', 'asc')->orderBy("id",'asc')->get()  as $optionIndex =>$option)
-                                                            <div key={{ $option->id }} class="form-check">
-                                                                <input
-                                                                    class="form-check-input"
-                                                                    type={{$question->type}}
-                                                                    id={{$question->id . "-" . $option->id}}
-                                                                    name={{$question->id}}
-                                                                    value={{$option->id}}
-                                                                    {{ in_array($option->id, $questionanswers->pluck("option_id")->toArray()) ? "checked" : '' }}
-                                                                    readonly
-                                                                     onclick="return false;"
-                                                                />
-                                                                <label for={{$question->id . "-" . $option->id}} class="form-check-label">
-                                                                {{$option->name}}
-                                                                </label>
+                                                            @php 
+                                                                $isChecked = in_array($option->id, $questionanswers->pluck("option_id")->toArray());
+                                                            @endphp
+                                                            <div key={{ $option->id }}>
+                                                                <div key={{ $option->id }} class="form-check">
+                                                                    <input
+                                                                        class="form-check-input"
+                                                                        type={{$question->type}}
+                                                                        id={{$question->id . "-" . $option->id}}
+                                                                        name={{$question->id}}
+                                                                        value={{$option->id}}
+                                                                        {{ in_array($option->id, $questionanswers->pluck("option_id")->toArray()) ? "checked" : '' }}
+                                                                        readonly
+                                                                        onclick="return false;"
+                                                                    />
+                                                                    <label for={{$question->id . "-" . $option->id}} class="form-check-label">
+                                                                    {{$option->name}}
+                                                                    </label>
+                                                                </div>
                                                             </div>
+
+                                                            @if($option->is_other && $isChecked)
+                                                                @foreach($surveyresponse->questionanswers($question->id) as $questionanswer )
+                                                                    <input
+                                                                        type="text"
+                                                                        class="form-control underline-only"
+                                                                        value="{{ optional(
+                                                                            $surveyresponse->questionanswers($question->id)
+                                                                                ->firstWhere('option_id', $option->id)
+                                                                        )->text }}"
+                                                                        readonly
+                                                                        style="pointer-events: none; cursor: default;"
+                                                                    />
+                                                                @endforeach
+                                                            @endif
                                                          @endforeach
                                                     @endif
 

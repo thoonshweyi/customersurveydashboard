@@ -24,7 +24,8 @@ class User extends Authenticatable
         'phone_no',
         'employee_id',
         'branch_id',
-        'status'
+        'status',
+        'department_id'
     ];
 
     /**
@@ -84,5 +85,9 @@ class User extends Authenticatable
 
     public function isOwner($model){
         return $this->id === $model->user_id;
+    }
+
+    public function department(){
+        return $this->belongsTo(Department::class);
     }
 }

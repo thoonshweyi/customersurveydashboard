@@ -2,18 +2,19 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Role;
-use App\Models\User;
-use App\Models\Branch;
-use App\Models\RoleUser;
-use App\Models\BranchUser;
-use Illuminate\Support\Arr;
-use Illuminate\Http\Request;
-use App\Rules\MatchOldPassword;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
+use App\Models\Branch;
+use App\Models\BranchUser;
+use App\Models\Department;
+use App\Models\Role;
+use App\Models\RoleUser;
+use App\Models\User;
+use App\Rules\MatchOldPassword;
+use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Yajra\DataTables\Facades\DataTables;
 
 class UsersController extends Controller
@@ -58,7 +59,7 @@ class UsersController extends Controller
                         }
                     );
                 }
-                $result = $result->get();
+                $result = $result->orderBy('id','desc')->get();
                 return DataTables::of($result)
                     ->addColumn('branch_name', function ($data) {
                     // return $data;
@@ -103,7 +104,8 @@ class UsersController extends Controller
         try {
             $branches = Branch::where('branch_active',true)->get();
             $roles = Role::pluck('name', 'id')->all();
-            return view('users.create', compact('roles', 'branches'));
+            $departments = Department::get();
+            return view('users.create', compact('roles', 'branches','departments'));
         } catch (\Exception $e) {
             Log::debug($e->getMessage());
             return redirect()
@@ -181,7 +183,8 @@ class UsersController extends Controller
             $roles = Role::pluck('name', 'id')->all();
             $userRole = $user->roles->pluck('id')->all();
             $userBranches = BranchUser::where('user_id',$user->id)->pluck('branch_id')->toArray();
-            return view('users.edit', compact('user', 'roles', 'userRole', 'branches','userBranches'));
+            $departments = Department::get();
+            return view('users.edit', compact('user', 'roles', 'userRole', 'branches','userBranches','departments'));
         } catch (\Exception $e) {
             Log::debug($e->getMessage());
             return redirect()

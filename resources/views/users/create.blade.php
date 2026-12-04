@@ -105,6 +105,19 @@
                                 </div>
                             </div>
 
+                            <div class="col-xs-12 col-sm-12 col-md-12">
+                                <div class="form-group">
+                                    <strong>{{ __('user.department') }}:</strong>
+                                    <select class="form-control" id="department_id" name="department_id" required>
+                                        @foreach ($departments as $department)
+                                            <option value="{{ $department->id }}">
+                                                {{ $department->name }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+
                             <div class="col-xs-12 col-sm-12 col-md-12 text-left mt-2">
                                 <button type="submit" class="btn btn-primary mr-2">{{ __('button.submit') }}</button>
                                 <a class="btn btn-light" href="{{ route('users.index') }}">{{ __('button.back') }}</a>

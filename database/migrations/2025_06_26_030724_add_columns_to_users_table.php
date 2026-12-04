@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('employee_id',12)->nullable();
             $table->bigInteger('branch_id')->nullable();
             $table->integer('status')->nullable()->default(1);
+            $table->unsignedBigInteger("department_id")->nullable();
         });
     }
 
@@ -29,6 +30,7 @@ return new class extends Migration
             $table->dropColumn("employee_id");
             $table->dropColumn("branch_id");
             $table->dropColumn("status");
+            $table->dropColumn("department_id");
         });
     }
 };

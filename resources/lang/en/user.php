@@ -14,5 +14,6 @@ return [
     'confirm_password' => 'Confirm Password',
     'edit_new_user' => 'Edit New User',
     'employee' => 'Employee',
+    'department' => 'Department',
 ];
 ?>

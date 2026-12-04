@@ -40,6 +40,7 @@
                     <a target="_blank" href="{{ route("forms.show",$form['id']) }}" class="toolboxitems add-btn text-info" title="Preview"><i class="fas fa-eye"></i></a>
                     <a href="#responderlinksmodal" data-bs-toggle="modal" class="toolboxitems add-btn text-secondary" title="Responder Links"><i class="fas fa-link"></i></a>
                     <a href="#notificationsmodal" data-bs-toggle="modal" class="toolboxitems add-btn text-secondary" title="Notifications"><i class="fas fa-bell"></i></a>
+                    <button type="button" class="btn btn-md btn-outline-primary" data-bs-target="#publishedmodal" data-bs-toggle="modal">Published <i class="fas fa-sliders-h mx-2"></i></button>
                 </div>
 
                 <div class="container csform-container mt-0">
@@ -308,7 +309,7 @@
      <!-- End Page Content Area -->
 
 
-         <!-- START MODAL AREA -->
+        <!-- START MODAL AREA -->
           <!-- start edit modal -->
                <div id="importmodal" class="modal fade">
                     <div class="modal-dialog modal-dialog-centered">
@@ -466,7 +467,119 @@
                 </div>
             </div>
             <!-- end edit responderlinksmodal -->
-     <!-- END MODAL AREA -->
+
+            <!-- start publish modal -->
+            <div id="publishedmodal" class="modal fade" tabindex="-1">
+                <div class="modal-dialog modal-dialog-centered publish-dialog">
+                    <div class="modal-content publish-modal">
+
+                        <div class="modal-header border-0 pb-3">
+                            <h5 class="modal-title">Published Modal</h5>
+                            <button type="button" class="btn-close"
+                                data-bs-dismiss="modal"></button>
+                        </div>
+
+                        <div class="modal-body p-0">
+
+                            <form id="formaction" action="" method="POST">
+                                @csrf
+                                @method('PUT')
+
+                                <input type="hidden" name="id"
+                                    value="{{ $form['id'] }}">
+
+                                <!-- People with access -->
+                                <div class="px-4 mb-3">
+
+                                    <h6 class="section-title mb-3">
+                                        People with access
+                                    </h6>
+
+                                    <div class="d-flex align-items-center">
+                                        <div class="owner-avatar">
+                                            <i class="fas fa-user"></i>
+                                        </div>
+
+                                        <div class="ms-3 flex-grow-1">
+                                            <div class="owner-name">
+                                                {{ $form->user->name }}
+                                            </div>
+                                            <small class="text-muted">
+                                                {{ $form->user->department->name }}
+                                            </small>
+                                        </div>
+
+                                        <span class="owner-label">Owner</span>
+                                    </div>
+                                </div>
+
+                                <hr class="my-3">
+
+                                <!-- General access -->
+                                <div class="px-4">
+
+                                    <h6 class="section-title mb-3">
+                                        General access
+                                    </h6>
+
+                                    <div class="d-flex align-items-start">
+
+                                        <div class="access-icon">
+                                            <i class="fas fa-lock"></i>
+                                        </div>
+
+                                        <div class="flex-grow-1 ms-3">
+
+                                            <div class="access-title mb-0">
+                                                Department share
+                                            </div>
+
+                                            <small class="access-description text-sm">
+                                                Choose which departments can access this form.
+                                            </small>
+
+                                            <select name="department_ids[]"
+                                                id="department_ids"
+                                                class="form-select department-select"
+                                                multiple>
+                                                @foreach ($departments as $department)
+                                                    <option value="{{ $department->id }}">
+                                                        {{ $department->name }}
+                                                    </option>
+                                                @endforeach
+
+                                            </select>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <!-- Footer -->
+                                <div class="modal-footer border-0 px-4 pt-4 pb-3">
+
+                                    <button type="button"
+                                        class="btn btn-light rounded-pill px-4"
+                                        data-bs-dismiss="modal">
+                                        Cancel
+                                    </button>
+
+                                    <button type="submit"
+                                        class="btn btn-primary rounded-pill px-4">
+                                        Done
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- end publish modal -->
+        <!-- END MODAL AREA -->
 @endsection
 
 @section("css")
@@ -509,8 +622,16 @@
      {{-- summernote css1 js1 --}}
      <script src="{{ asset('assets/libs/summernote-0.8.18-dist/summernote-lite.min.js') }}" type="text/javascript"></script>
      <script type="text/javascript">
+            $('#department_ids').select2({
+                width: '100%',
+                placeholder: 'Select departments',
+                closeOnSelect: false,
+                allowClear: true,
+                dropdownParent: $('#publishedmodal')
+            });
+            $('#department_ids').trigger('change');
+                
           $(document).ready(function(){
-
                var previewimages = function(input,output){
 
                     // console.log(input.files);

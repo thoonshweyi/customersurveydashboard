@@ -2,19 +2,20 @@
 
 namespace App\Http\Controllers;
 
-use Exception;
-use App\Models\Form;
 use App\Models\Branch;
+use App\Models\Department;
+use App\Models\Form;
 use App\Models\Option;
-use App\Models\Status;
-use App\Models\Section;
 use App\Models\Question;
-use Illuminate\Support\Str;
-use Illuminate\Http\Request;
 use App\Models\ResponderLink;
+use App\Models\Section;
+use App\Models\Status;
+use Exception;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
 use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 class FormsController extends Controller
@@ -205,9 +206,9 @@ class FormsController extends Controller
         // dd($formattedForm);
         // dd($form->sections,$form['sections']);
 
+        $departments = Department::get();
 
-
-        return view("forms.edit",compact('form','optionimporttables'))->with("statuses",$statuses)->with("formattedForm",$formattedForm);
+        return view("forms.edit",compact('form','optionimporttables','departments'))->with("statuses",$statuses)->with("formattedForm",$formattedForm);
     }
 
 

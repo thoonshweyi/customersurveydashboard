@@ -117,9 +117,6 @@
       "lengthChange": false,
       "autoWidth": true,
       "responsive": true,
-      "order": [
-        [1, 'des']
-      ],
       'ajax': {
         'url': "/users",
         'type': 'GET',

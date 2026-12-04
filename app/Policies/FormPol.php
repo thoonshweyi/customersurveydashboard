@@ -12,6 +12,12 @@ class FormPol
 
     }
 
+    // Admin can view all leave data 
+    public function viewany(User $user){
+        // check if the user has the 'Admin' role
+        return $user->hasRoles(['System Admin']);
+    }
+
     public function view(User $user){
            return $user->hasPermission('view_form');
     }

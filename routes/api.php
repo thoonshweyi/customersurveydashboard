@@ -33,7 +33,6 @@ Route::get("/branches",[BranchesController::class,"index"]);
 
 Route::get("/usersdashboard",[UsersController::class,"dashboard"]);
 Route::get("/formsdashboard",[FormsController::class,"dashboard"]);
-Route::get("/formsmaindashboard",[FormsController::class,"maindashboard"]);
 Route::get("/respondersdashboard",[RespondersController::class,"dashboard"]);
 Route::get("/surveyresponsesgetdashboarddata",[SurveyResponsesController::class,"getdashboarddata"]);
 

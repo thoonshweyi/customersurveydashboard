@@ -10,6 +10,7 @@ use App\Models\Question;
 use App\Models\ResponderLink;
 use App\Models\Section;
 use App\Models\Status;
+use Carbon\Carbon;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -22,9 +23,21 @@ class FormsController extends Controller
 {
     public function index()
     {
-            $this->authorize('view',Form::class);
-        $forms = Form::orderBy('id',"DESC")->paginate(10);
-        return view("forms.index",compact("forms"));
+        if (auth()->user()->can('viewany', Form::class)) {
+            $formsQuery = Form::query();
+        } else {
+            $departmentId = auth()->user()->department_id;
+
+            $formsQuery = Form::whereHas('departments', function ($query) use ($departmentId) {
+                $query->where('departments.id', $departmentId);
+            });
+        }
+
+        $forms = $formsQuery
+            ->orderBy('id', 'desc')
+            ->paginate(10);
+
+        return view("forms.index", compact("forms"));
     }
     public function create()
     {
@@ -499,6 +512,39 @@ class FormsController extends Controller
         });
 
         return back()->with('success', 'Department access updated successfully.');
+    }
+    public function maindashboard(){
+        if (auth()->user()->can('viewany', Form::class)) {
+            $formsQuery = Form::query();
+        } else {
+            $departmentId = auth()->user()->department_id;
+
+            $formsQuery = Form::whereHas('departments', function ($query) use ($departmentId) {
+                $query->where('departments.id', $departmentId);
+            });
+        }
+
+        $forms = $formsQuery
+            ->orderBy('id', 'desc')
+            ->take(5)
+            ->get();
+
+        $datas = $forms->map(function($form){
+             return [
+                'id'=> $form->id,
+                'title'=> $form->title,
+                'total_responses' => $form->surveyresponses()->count(),
+                'today_responses' => $form->surveyresponses()->whereDate('created_at', Carbon::today())->count(),
+                'user' => [
+                    'id'=>$form->user->id ?? null,
+                    'name' => $form->user->name ?? 'Unknown',
+                ],
+                'created_at'=> $form->created_at->format('d M Y H:i'),
+                'total_links' => $form->responderlinks()->count(),
+            ];
+        });
+   
+        return response()->json($datas);
     }
 
 }

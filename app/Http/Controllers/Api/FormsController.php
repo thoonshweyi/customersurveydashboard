@@ -149,24 +149,5 @@ class FormsController extends Controller
         return response()->json($datas);
     }
 
-    public function maindashboard(){
-        $forms = Form::latest()->take(5)->get();
 
-        $datas = $forms->map(function($form){
-             return [
-                'id'=> $form->id,
-                'title'=> $form->title,
-                'total_responses' => $form->surveyresponses()->count(),
-                'today_responses' => $form->surveyresponses()->whereDate('created_at', Carbon::today())->count(),
-                'user' => [
-                    'id'=>$form->user->id ?? null,
-                    'name' => $form->user->name ?? 'Unknown',
-                ],
-                'created_at'=> $form->created_at->format('d M Y H:i'),
-                'total_links' => $form->responderlinks()->count(),
-            ];
-        });
-   
-        return response()->json($datas);
-    }
 }

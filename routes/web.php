@@ -65,6 +65,8 @@ Route::middleware('auth')->group(function () {
     Route::put('formsnotifications',[FormsController::class,"notifications"])->name('forms.notifications');
     Route::put('/forms/{form}/departments', [FormsController::class, 'updateDepartments'])
     ->name('forms.departments.update');
+    Route::get("/formsmaindashboard",[FormsController::class,"maindashboard"]);
+
 
     Route::resource('surveyresponses',SurveyResponsesController::class);
     Route::get('surveyresponsesdashboard/{form_id}',[SurveyResponsesController::class,"dashboard"])->name("surveyresponsesdashboard");

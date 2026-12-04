@@ -79,7 +79,7 @@
                                     <h5 class="card-title mb-1"><i class="fas fa-list-ul text-primary me-2"></i>Forms Overview</h5>
                                     <p class="card-subtitle mb-0">Response အများဆုံးနှင့် လက်ရှိ Active ဖြစ်နေသော Form များကို အပေါ်ဆုံးစီထားပါသည်</p>
                                 </div>
-                                <span class="forms-count">4 Forms Published</span>
+                                <!-- <span class="forms-count">4 Forms Published</span> -->
                             </div>
                             <div class="card-body px-4 pt-2">
                                 <div class="table-responsive">

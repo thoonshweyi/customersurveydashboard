@@ -108,7 +108,7 @@ $.ajax({
 
 // Start Form Chart
 	$.ajax({
-		url: '/api/formsmaindashboard',
+		url: '/formsmaindashboard',
 		method: 'GET',
 		success:function(data){
 			console.log(data);

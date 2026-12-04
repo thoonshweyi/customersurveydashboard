@@ -56,4 +56,14 @@ class Form extends Model
     {
         return $this->hasMany(SurveyResponse::class);
     }
+
+    public function departments()
+    {
+        return $this->belongsToMany(
+            Department::class,
+            'department_forms',
+            'form_id',
+            'department_id'
+        );
+    }
 }

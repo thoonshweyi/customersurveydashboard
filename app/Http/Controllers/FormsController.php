@@ -483,6 +483,24 @@ class FormsController extends Controller
         }
     }
 
+    public function updateDepartments(Request $request, $id)
+    {
+        $form = Form::findOrFail($id);
+
+        $validated = $request->validate([
+            'department_ids' => 'nullable|array',
+            'department_ids.*' => 'integer|distinct|exists:departments,id',
+        ]);
+
+        DB::transaction(function () use ($form, $validated) {
+            $form->departments()->sync(
+                $validated['department_ids'] ?? []
+            );
+        });
+
+        return back()->with('success', 'Department access updated successfully.');
+    }
+
 }
 
 

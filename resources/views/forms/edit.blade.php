@@ -481,7 +481,7 @@
 
                         <div class="modal-body p-0">
 
-                            <form id="formaction" action="" method="POST">
+                            <form id="formaction" action="{{ route('forms.departments.update', $form->id) }}" method="POST">
                                 @csrf
                                 @method('PUT')
 
@@ -543,11 +543,10 @@
                                                 class="form-select department-select"
                                                 multiple>
                                                 @foreach ($departments as $department)
-                                                    <option value="{{ $department->id }}">
+                                                    <option value="{{ $department->id }}" {{ $form->departments->contains('id', $department->id) ? 'selected' : '' }}>
                                                         {{ $department->name }}
                                                     </option>
                                                 @endforeach
-
                                             </select>
 
                                         </div>

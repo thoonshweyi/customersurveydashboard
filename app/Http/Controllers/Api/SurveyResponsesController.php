@@ -8,12 +8,14 @@ use App\Models\Answer;
 use App\Models\Option;
 use App\Models\Question;
 use App\Models\Responder;
+use App\Models\SurveyRecruitment;
 use App\Models\SurveyResponse;
 use Carbon\Carbon;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
@@ -52,6 +54,33 @@ class SurveyResponsesController extends Controller
             return response()->json(["errors"=>$validator->errors()],422);
         }
 
+
+        // Start Add Candidates
+        $FORM_IDS = [
+            "PGHC_CUSTOMER_SURVEY_FORM" => 1,
+            "PRO1_GLOBAL_CV_FORM" => 2,
+        ];
+
+        $fieldMapping = [
+            'Name' => 'name',
+            'Phone' => 'phone',
+            'NRC' => 'nrc',
+            'Address' => 'address',
+            'Father Name' => 'father_name',
+            'Date Of Birth' => 'date_of_birth',
+            'Marital Status' => 'marital_status',
+            'Religion' => 'religion',
+            'Ethnicity' => 'ethnicity',
+            'Height Weight' => 'height_weight',
+            'Expected Salary' => 'expected_salary',
+            'Education' => 'education',
+            'Work Experience' => 'work_experience',
+            'Other Trainings' => 'other_trainings',
+            'Position' => 'position',
+            'Profile Image' => 'profile_image_path',
+        ];
+        // End Add Candidates
+
         DB::beginTransaction();
         try{
 
@@ -74,19 +103,36 @@ class SurveyResponsesController extends Controller
                             'option_id' => $optionId,
                         ]);
                     }
+
+                    $apiAnswer = Option::whereIn('id', $answerData)
+                    ->pluck('name')
+                    ->implode(', ');
                 } elseif (is_numeric($answerData) && $question->type != 'text' && $question->type != 'textarea') {
                     Answer::create([
                         'survey_response_id' => $surveyresponse->id,
                         'question_id' => $questionId,
                         'option_id' => $answerData,
                     ]);
+
+                    $apiAnswer = Option::find($answerData)?->name ?: $answerData;
                 } else {
                     Answer::create([
                         'survey_response_id' => $surveyresponse->id,
                         'question_id' => $questionId,
                         'text' => $answerData,
-                    ]);
-                }          
+                    ]); 
+
+                    $apiAnswer = $answerData;
+                }
+                
+                // if ($form->id == $FORM_IDS["PRO1_GLOBAL_CV_FORM"]) {
+                    // Map Answer to Recruitment API
+                    $enName = $question->en_name;
+                    if (isset($fieldMapping[$enName])) {
+                        $reqData[$fieldMapping[$enName]] = $apiAnswer;
+                    }
+                // }
+
             }
 
             // Start Store Other Option Text
@@ -152,6 +198,106 @@ class SurveyResponsesController extends Controller
                 dispatch(new SurveyResponseMailBoxJob($data));
             }
 
+            // Start Add Candidates
+    
+            if ($form->id == $FORM_IDS["PRO1_GLOBAL_CV_FORM"]) {
+
+                $recruitmentRes = null;
+                try {
+                    // $reqData = [
+                    //     "name"=> "My Testing",
+                    //     "phone"=> "09987654321",
+                    //     "email"=> "mytesting@gmail.com",
+                    //     "nrc"=> "12/ABC(N)123456",
+                    //     "address"=> "Yangon, Myanmar",
+                    //     "father_name"=> "U Kyaw Kyaw",
+                    //     "date_of_birth"=> "1995-05-12",
+                    //     "marital_status"=> "မရှိ",
+                    //     "religion"=> "ဗုဒ္ဓဘာသာ",
+                    //     "ethnicity"=> "Burmese",
+                    //     "height_weight"=> "5 ft 6 in / 60 kg",
+                    //     "profile_image_path"=> "https://pro1survey.sysdevpghc.net:3005/assets/img/surveyresponses/9946b0d6a9886799_56_Screenshot_2026-11-30-18-52-14-213_com.miui.gallery.jpg",
+                    //     "expected_salary"=> "500,000 MMK",
+                    //     "education"=> "B.Sc Computer Science",
+                    //     "work_experience"=> "3 years as Software Engineer",
+                    //     "other_trainings"=> "AWS Certified",
+                    //     "position"=> "Software Developer"
+                    // ];
+                    
+
+                    $url = 'http://192.168.200.71:8080/api/candidates/add';
+
+                    $response = Http::withHeaders([
+                            'Accept' => 'application/json',
+                            'X-API-KEY' => 'QC_yfNYk-rlZsh0qz7KGOHv8enQ0u4CpVScYIeOBrA0',
+                        ])->timeout(30)
+                        ->acceptJson()
+                        ->post($url, $reqData);
+                    // Log::info("Response",[
+                    //     "Response"=> $response
+                    // ]);
+
+                    $recruitmentRes = $response->json();
+
+                    if (!$response->successful()) {
+                        throw new \Exception('There is an error in adding candidate!!');
+                    }
+
+
+                    if (!($recruitmentRes['success'] ?? false)) {
+                        throw new \Exception(
+                            $recruitmentRes['message'] ?? 'Candidate add failed.'
+                        );
+                    }
+
+                    Log::info('Add Candidate successfully', [
+                        'response' => $recruitmentRes,
+                        'request' => $reqData,
+                    ]);
+
+                    
+                    SurveyRecruitment::create([
+                        'survey_response_id' => $surveyresponse->id,
+                        'status' => "Added",
+                        'message' => "Candidate added successfully.",
+                        'errors' => null,
+                        'success' => true,
+                        'request' => json_encode($reqData),
+                        'response'=> json_encode($recruitmentRes),
+                    ]);
+
+                    return response()->json([
+                        'success'=>false,
+                        'message' => "Candidate added successfully.",
+                        'data' => $reqData,
+                    ]);
+
+                } catch (\Throwable $e) {
+
+                    Log::error('Add candidate failed.', [
+                        'message' => $e->getMessage(),
+                        'response' => $recruitmentRes,
+                        'request' => $reqData,
+                    ]);
+
+                    SurveyRecruitment::create([
+                        'survey_response_id' => $surveyresponse->id,
+                        'status' => "Failed",
+                        'message' => $e->getMessage(),
+                        'errors' => $recruitmentRes['error'] ?? null,
+                        'success' => false,
+                        'request' => json_encode($reqData),
+                        'response'=> json_encode($recruitmentRes),
+                    ]);
+
+                    return response()->json([
+                        'success'=>false,
+                        'message' => "Failed to add candidate.",
+                        'data' => $reqData,
+                    ]);
+                }
+            }
+            // End Add Candidates
 
             return response()->json(['message' => 'Answers saved successfully',"surveyresponse"=>$surveyresponse]);
         }catch (Exception $e) {

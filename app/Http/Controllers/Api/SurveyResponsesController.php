@@ -77,6 +77,8 @@ class SurveyResponsesController extends Controller
             'Work Experience' => 'work_experience',
             'Other Trainings' => 'other_trainings',
             'Position' => 'position',
+        ];
+        $fileMapping = [
             'Profile Image' => 'profile_image_path',
         ];
         // End Add Candidates
@@ -159,6 +161,8 @@ class SurveyResponsesController extends Controller
 
             $questionfiles = $request->questionfiles ?? [];
             foreach ($questionfiles as $questionId => $questionfile) {
+                $question = Question::find($questionId);
+
                 $files = is_array($questionfile) ? $questionfile : [$questionfile];
                 foreach ($files as $file) {
 
@@ -176,6 +180,15 @@ class SurveyResponsesController extends Controller
                         'text' => $filepath,
                         'type' => $mime
                     ]);
+                    Log::info("Filepath: ".$filepath);
+                    $apiAnswers[] = asset($filepath);
+                }
+
+                $apiAnswer = implode(', ', $apiAnswers);
+
+                $enName = $question->en_name;
+                if (isset($fileMapping[$enName])) {
+                    $reqData[$fileMapping[$enName]] = $apiAnswer;
                 }
             }
 
@@ -193,7 +206,7 @@ class SurveyResponsesController extends Controller
                     "surveyresponse" => $surveyresponse,
                     "content" => $request["cmpcontent"] ?? "For HR Team"
                 ];
-                Log::info($data);
+                // Log::info($data);
 
                 dispatch(new SurveyResponseMailBoxJob($data));
             }
@@ -204,27 +217,6 @@ class SurveyResponsesController extends Controller
 
                 $recruitmentRes = null;
                 try {
-                    // $reqData = [
-                    //     "name"=> "My Testing",
-                    //     "phone"=> "09987654321",
-                    //     "email"=> "mytesting@gmail.com",
-                    //     "nrc"=> "12/ABC(N)123456",
-                    //     "address"=> "Yangon, Myanmar",
-                    //     "father_name"=> "U Kyaw Kyaw",
-                    //     "date_of_birth"=> "1995-05-12",
-                    //     "marital_status"=> "မရှိ",
-                    //     "religion"=> "ဗုဒ္ဓဘာသာ",
-                    //     "ethnicity"=> "Burmese",
-                    //     "height_weight"=> "5 ft 6 in / 60 kg",
-                    //     "profile_image_path"=> "https://pro1survey.sysdevpghc.net:3005/assets/img/surveyresponses/9946b0d6a9886799_56_Screenshot_2026-11-30-18-52-14-213_com.miui.gallery.jpg",
-                    //     "expected_salary"=> "500,000 MMK",
-                    //     "education"=> "B.Sc Computer Science",
-                    //     "work_experience"=> "3 years as Software Engineer",
-                    //     "other_trainings"=> "AWS Certified",
-                    //     "position"=> "Software Developer"
-                    // ];
-                    
-
                     $url = 'http://192.168.200.71:8080/api/candidates/add';
 
                     $response = Http::withHeaders([
@@ -266,11 +258,11 @@ class SurveyResponsesController extends Controller
                         'response'=> json_encode($recruitmentRes),
                     ]);
 
-                    return response()->json([
-                        'success'=>false,
-                        'message' => "Candidate added successfully.",
-                        'data' => $reqData,
-                    ]);
+                    // return response()->json([
+                    //     'success'=>false,
+                    //     'message' => "Candidate added successfully.",
+                    //     'data' => $reqData,
+                    // ]);
 
                 } catch (\Throwable $e) {
 
@@ -290,11 +282,11 @@ class SurveyResponsesController extends Controller
                         'response'=> json_encode($recruitmentRes),
                     ]);
 
-                    return response()->json([
-                        'success'=>false,
-                        'message' => "Failed to add candidate.",
-                        'data' => $reqData,
-                    ]);
+                    // return response()->json([
+                    //     'success'=>false,
+                    //     'message' => "Failed to add candidate.",
+                    //     'data' => $reqData,
+                    // ]);
                 }
             }
             // End Add Candidates

@@ -35,8 +35,8 @@ class SurveyResponsesController extends Controller
      */
     public function store(Request $request)
     {
-        Log::info($request);
-        Log::info($request->questionfiles);
+        // Log::info($request);
+        // Log::info($request->questionfiles);
         $validator = Validator::make($request->all(), [
             'form_id' => 'required|exists:forms,id',
             'questionanswers' => 'required|array',
@@ -77,9 +77,10 @@ class SurveyResponsesController extends Controller
             'Work Experience' => 'work_experience',
             'Other Trainings' => 'other_trainings',
             'Position' => 'position',
+            'Profile Image' => 'profile_image_path',
         ];
         $fileMapping = [
-            'Profile Image' => 'profile_image_path',
+            'Attach CV' => 'cv_file'
         ];
         // End Add Candidates
 
@@ -162,6 +163,8 @@ class SurveyResponsesController extends Controller
             $questionfiles = $request->questionfiles ?? [];
             foreach ($questionfiles as $questionId => $questionfile) {
                 $question = Question::find($questionId);
+                $apiAnswers = [];
+                $apiFiles = [];
 
                 $files = is_array($questionfile) ? $questionfile : [$questionfile];
                 foreach ($files as $file) {
@@ -182,13 +185,19 @@ class SurveyResponsesController extends Controller
                     ]);
                     Log::info("Filepath: ".$filepath);
                     $apiAnswers[] = asset($filepath);
+
+                    $apiFiles[] = [
+                        'path' => public_path($filepath),
+                        'name' => $fname
+                    ];
                 }
 
                 $apiAnswer = implode(', ', $apiAnswers);
-
                 $enName = $question->en_name;
-                if (isset($fileMapping[$enName])) {
-                    $reqData[$fileMapping[$enName]] = $apiAnswer;
+                if (isset($fieldMapping[$enName])) {
+                    $reqData[$fieldMapping[$enName]] = $apiAnswer;
+                }else if(isset($fileMapping[$enName])){
+                    $fileData[$fileMapping[$enName]] = $apiFiles;
                 }
             }
 
@@ -213,20 +222,28 @@ class SurveyResponsesController extends Controller
 
             // Start Add Candidates
             if ($form->id == $FORM_IDS["PRO1_GLOBAL_CV_FORM"]) {
-
                 $recruitmentRes = null;
                 try {
-                    $url = 'https://pro1rms.sysdevpghc.net/api/candidates/add';
+                    // $url = 'https://pro1rms.sysdevpghc.net/api/candidates/add';
+                    $url = env('RECURITMENT_URL') . "/api/candidates/add";
 
-                    $response = Http::withHeaders([
+                    $http = Http::withHeaders([
                             'Accept' => 'application/json',
                             'X-API-KEY' => 'QC_yfNYk-rlZsh0qz7KGOHv8enQ0u4CpVScYIeOBrA0',
-                        ])->timeout(30)
-                        ->acceptJson()
-                        ->post($url, $reqData);
-                    // Log::info("Response",[
-                    //     "Response"=> $response
-                    // ]);
+                        ])->timeout(10)
+                        ->acceptJson();
+
+                    foreach ($fileData ?? [] as $field => $files) {
+                        foreach ($files as $file) {
+                            $http->attach(
+                                count($files) > 1 ? $field . '[]' : $field,
+                                file_get_contents($file['path']),
+                                $file['name']
+                            );
+                        }
+                    }
+
+                    $response = $http->post($url, $reqData);
 
                     $recruitmentRes = $response->json();
 
@@ -264,6 +281,7 @@ class SurveyResponsesController extends Controller
                     // ]);
 
                 } catch (\Throwable $e) {
+                    Log::error("Error: ".$e);
 
                     Log::error('Add candidate failed.', [
                         'message' => $e->getMessage(),

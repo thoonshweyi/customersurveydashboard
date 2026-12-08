@@ -1,0 +1,25 @@
+=> Productin Queue
+/etc/systemd/system/survey-queue.service ဖိုင် ဖန်တီးပါ—
+
+[Unit]
+Description=Survey Laravel Queue Worker
+After=network.target
+
+[Service]
+User=www-data
+WorkingDirectory=/var/www/customersurveydashboard
+ExecStart=/usr/bin/php artisan queue:work database --sleep=3 --tries=3 --timeout=60
+Restart=always
+RestartSec=3
+TimeoutStopSec=120
+
+[Install]
+WantedBy=multi-user.target
+
+Project path၊ PHP path (which php နဲ့စစ်ပါ)၊ User ကို server ပေါ်က တန်ဖိုးအမှန်နဲ့ ပြင်ပြီး စတင်ပါ—
+sudo systemctl daemon-reload
+sudo systemctl enable --now survey-queue
+sudo systemctl status survey-queue
+Log ကြည့်ရန် sudo journalctl -u survey-queue -f သုံးပါ။ Code deploy ပြီးတိုင်း project folder မှာ php artisan queue:restart run ပါ။ Laravel queue documentation
+
+လက်ရှိ Start Add Candidates ကို queued job အဖြစ် မပြောင်းရသေးသရွေ့ worker အမြဲ run နေလည်း အဲဒီအပိုင်း async မဖြစ်သေးပါဘူး။

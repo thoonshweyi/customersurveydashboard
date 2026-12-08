@@ -212,12 +212,11 @@ class SurveyResponsesController extends Controller
             }
 
             // Start Add Candidates
-    
             if ($form->id == $FORM_IDS["PRO1_GLOBAL_CV_FORM"]) {
 
                 $recruitmentRes = null;
                 try {
-                    $url = 'http://192.168.200.71:8080/api/candidates/add';
+                    $url = 'https://pro1rms.sysdevpghc.net/api/candidates/add';
 
                     $response = Http::withHeaders([
                             'Accept' => 'application/json',

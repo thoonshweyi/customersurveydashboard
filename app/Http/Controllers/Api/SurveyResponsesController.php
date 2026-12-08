@@ -4,18 +4,17 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Jobs\SurveyResponseMailBoxJob;
+use App\Jobs\SurveyResponseRecruitmentJob;
 use App\Models\Answer;
 use App\Models\Option;
 use App\Models\Question;
 use App\Models\Responder;
-use App\Models\SurveyRecruitment;
 use App\Models\SurveyResponse;
 use Carbon\Carbon;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
@@ -222,89 +221,11 @@ class SurveyResponsesController extends Controller
 
             // Start Add Candidates
             if ($form->id == $FORM_IDS["PRO1_GLOBAL_CV_FORM"]) {
-                $recruitmentRes = null;
-                try {
-                    // $url = 'https://pro1rms.sysdevpghc.net/api/candidates/add';
-                    $url = env('RECURITMENT_URL') . "/api/candidates/add";
-
-                    $http = Http::withHeaders([
-                            'Accept' => 'application/json',
-                            'X-API-KEY' => 'QC_yfNYk-rlZsh0qz7KGOHv8enQ0u4CpVScYIeOBrA0',
-                        ])->timeout(10)
-                        ->acceptJson();
-
-                    foreach ($fileData ?? [] as $field => $files) {
-                        foreach ($files as $file) {
-                            $http->attach(
-                                count($files) > 1 ? $field . '[]' : $field,
-                                file_get_contents($file['path']),
-                                $file['name']
-                            );
-                        }
-                    }
-
-                    $response = $http->post($url, $reqData);
-
-                    $recruitmentRes = $response->json();
-
-                    if (!$response->successful()) {
-                        throw new \Exception('There is an error in adding candidate!!');
-                    }
-
-
-                    if (!($recruitmentRes['success'] ?? false)) {
-                        throw new \Exception(
-                            $recruitmentRes['message'] ?? 'Candidate add failed.'
-                        );
-                    }
-
-                    Log::info('Add Candidate successfully', [
-                        'response' => $recruitmentRes,
-                        'request' => $reqData,
-                    ]);
-
-                    
-                    SurveyRecruitment::create([
-                        'survey_response_id' => $surveyresponse->id,
-                        'status' => "Added",
-                        'message' => "Candidate added successfully.",
-                        'errors' => null,
-                        'success' => true,
-                        'request' => json_encode($reqData),
-                        'response'=> json_encode($recruitmentRes),
-                    ]);
-
-                    // return response()->json([
-                    //     'success'=>false,
-                    //     'message' => "Candidate added successfully.",
-                    //     'data' => $reqData,
-                    // ]);
-
-                } catch (\Throwable $e) {
-                    Log::error("Error: ".$e);
-
-                    Log::error('Add candidate failed.', [
-                        'message' => $e->getMessage(),
-                        'response' => $recruitmentRes,
-                        'request' => $reqData,
-                    ]);
-
-                    SurveyRecruitment::create([
-                        'survey_response_id' => $surveyresponse->id,
-                        'status' => "Failed",
-                        'message' => $e->getMessage(),
-                        'errors' => $recruitmentRes['error'] ?? null,
-                        'success' => false,
-                        'request' => json_encode($reqData),
-                        'response'=> json_encode($recruitmentRes),
-                    ]);
-
-                    // return response()->json([
-                    //     'success'=>false,
-                    //     'message' => "Failed to add candidate.",
-                    //     'data' => $reqData,
-                    // ]);
-                }
+                SurveyResponseRecruitmentJob::dispatch(
+                    $surveyresponse->id,
+                    $reqData ?? [],
+                    $fileData ?? []
+                );
             }
             // End Add Candidates
 
